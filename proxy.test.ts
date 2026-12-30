@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { proxy } from './proxy';
+import { config as proxyConfig, proxy } from './proxy';
 import { createHash } from 'node:crypto';
 
 function encode(value: object) {
@@ -214,6 +214,33 @@ describe('authentication proxy', () => {
 
       expect(response.status).toBe(200);
       expect(response.headers.get('location')).toBeNull();
+    });
+  });
+
+  describe('well-known mobile association routes (KEL-302)', () => {
+    const wellKnownPaths = [
+      '/.well-known/apple-app-site-association',
+      '/.well-known/assetlinks.json',
+    ];
+
+    it.each(wellKnownPaths)('passes %s through without redirect for unauthenticated and authenticated requests', (path) => {
+      const anonRes = proxy(makeRequest(path));
+      expect(anonRes.status).toBe(200);
+      expect(anonRes.headers.get('location')).toBeNull();
+
+      const authRes = proxy(makeRequest(path, makeToken({
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        is_parent: true,
+      })));
+      expect(authRes.status).toBe(200);
+      expect(authRes.headers.get('location')).toBeNull();
+    });
+
+    it.each(wellKnownPaths)('excludes %s from the proxy matcher', (path) => {
+      const matcher = proxyConfig.matcher[0];
+      expect(matcher).toContain('\\.well-known/');
+      const regex = new RegExp(`^${matcher}$`);
+      expect(regex.test(path)).toBe(false);
     });
   });
 });
