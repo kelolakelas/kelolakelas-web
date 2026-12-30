@@ -40,22 +40,21 @@ describe('platform-configurations helpers', () => {
     process.env.GATEWAY_API_URL = 'https://gateway.test';
   });
 
-  it('normalizes allowed environments and defaults unknown values to dev-budget', () => {
-    expect(normalizeConfigEnvironment('staging')).toBe('staging');
+  it('normalizes allowed environments and defaults unknown values to production', () => {
     expect(normalizeConfigEnvironment('production')).toBe('production');
     expect(normalizeConfigEnvironment('platform')).toBe('platform');
-    expect(normalizeConfigEnvironment('unknown')).toBe('dev-budget');
-    expect(normalizeConfigEnvironment(undefined)).toBe('dev-budget');
+    expect(normalizeConfigEnvironment('unknown')).toBe('production');
+    expect(normalizeConfigEnvironment(undefined)).toBe('production');
   });
 
   it('returns 401 without session and 403 for tenant accounts', async () => {
     cookiesMock.mockResolvedValue(jarWith(undefined));
-    expect((await readPlatformConfigurations('dev-budget')).status).toBe(401);
-    expect((await readPlatformSecrets('dev-budget')).status).toBe(401);
+    expect((await readPlatformConfigurations('production')).status).toBe(401);
+    expect((await readPlatformSecrets('production')).status).toBe(401);
 
     cookiesMock.mockResolvedValue(jarWith(tenantToken));
-    expect((await readPlatformConfigurations('dev-budget')).status).toBe(403);
-    expect((await readPlatformSecrets('dev-budget')).status).toBe(403);
+    expect((await readPlatformConfigurations('production')).status).toBe(403);
+    expect((await readPlatformSecrets('production')).status).toBe(403);
   });
 
   it('returns inventory data for verified platform admins', async () => {
@@ -75,11 +74,11 @@ describe('platform-configurations helpers', () => {
         )
     );
 
-    const cfg = await readPlatformConfigurations('dev-budget');
+    const cfg = await readPlatformConfigurations('production');
     expect(cfg.status).toBe(200);
     expect(cfg.configurations).toEqual([]);
 
-    const sec = await readPlatformSecrets('dev-budget');
+    const sec = await readPlatformSecrets('production');
     expect(sec.status).toBe(200);
     expect(sec.integration_configured).toBe(true);
     expect(sec.secrets).toEqual([]);

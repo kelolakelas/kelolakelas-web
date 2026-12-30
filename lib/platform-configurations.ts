@@ -3,8 +3,6 @@ import { callerMatchesScope } from '@/lib/creator-requests';
 import { getGatewayBaseUrl } from '@/lib/gateway';
 
 export const ALLOWED_CONFIG_ENVIRONMENTS = [
-  'dev-budget',
-  'staging',
   'production',
   'platform',
 ] as const;
@@ -15,7 +13,7 @@ export function normalizeConfigEnvironment(raw: string | undefined): ConfigEnvir
   if (raw && (ALLOWED_CONFIG_ENVIRONMENTS as readonly string[]).includes(raw)) {
     return raw as ConfigEnvironment;
   }
-  return 'dev-budget';
+  return 'production';
 }
 
 export type ConfigurationDefinition = {

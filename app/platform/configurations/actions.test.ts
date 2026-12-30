@@ -63,7 +63,7 @@ describe('platform configurations & secret rotation server actions', () => {
     for (const token of [tenantToken, parentToken, no2faPlatformToken]) {
       cookiesMock.mockResolvedValue(jarWith(token));
       const form = new FormData();
-      form.set('environment', 'dev-budget');
+      form.set('environment', 'production');
       form.set('application', 'api-gateway');
       form.set('key', 'RATE_LIMIT_REQUESTS');
       form.set('type', 'integer');
@@ -76,7 +76,7 @@ describe('platform configurations & secret rotation server actions', () => {
       expect(res.status).toBe(403);
 
       const secForm = new FormData();
-      secForm.set('environment', 'dev-budget');
+      secForm.set('environment', 'production');
       secForm.set('secret_key', 'jwt-secret');
       secForm.set('reason', 'rotasi rutin');
       secForm.set('secret_value', 'super-secret-value');
@@ -88,7 +88,7 @@ describe('platform configurations & secret rotation server actions', () => {
 
   it('requires explicit confirmation for restart-required config changes and handles 409 conflicts', async () => {
     const form = new FormData();
-    form.set('environment', 'dev-budget');
+    form.set('environment', 'production');
     form.set('application', 'api-gateway');
     form.set('key', 'SERVER_WRITE_TIMEOUT_SECONDS');
     form.set('type', 'integer');
@@ -111,7 +111,7 @@ describe('platform configurations & secret rotation server actions', () => {
   it('never leaks secret plaintext in success or error results and rejects trailing newlines', async () => {
     const plaintext = 'ultra-secret-do-not-echo-999';
     const newlineForm = new FormData();
-    newlineForm.set('environment', 'dev-budget');
+    newlineForm.set('environment', 'production');
     newlineForm.set('secret_key', 'jwt-secret');
     newlineForm.set('reason', 'rotasi kuartalan');
     newlineForm.set('secret_value', `${plaintext}\n`);
@@ -162,7 +162,7 @@ describe('platform configurations & secret rotation server actions', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ status: 'success', data: {} }), { status: 201 }));
     vi.stubGlobal('fetch', fetchMock);
     const form = new FormData();
-    form.set('environment', 'dev-budget');
+    form.set('environment', 'production');
     form.set('application', 'academic');
     form.set('key', 'CATALOG_POLICY_CACHE_TTL_SECONDS');
     form.set('expected_version', '3');
