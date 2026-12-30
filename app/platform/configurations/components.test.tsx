@@ -19,7 +19,7 @@ describe('platform configurations UI components', () => {
     render(
       <ul>
         <ConfigurationEditor
-          environment="dev-budget"
+          environment="production"
           item={{
             definition: {
               application: 'api-gateway',
@@ -35,7 +35,7 @@ describe('platform configurations UI components', () => {
               bootstrap_only: false,
               apply_mode: 'restart-required',
             },
-            environment: 'dev-budget',
+            environment: 'production',
             status: 'partial',
             rollout_status: 'partial',
             latest_version: 4,
@@ -60,7 +60,7 @@ describe('platform configurations UI components', () => {
   it('renders write-only password secret input with autoComplete off and zero plaintext display', () => {
     render(
       <SecretRotationPanel
-        environment="dev-budget"
+        environment="production"
         integrationConfigured={false}
         secrets={[
           {
@@ -71,8 +71,8 @@ describe('platform configurations UI components', () => {
               consumers: ['kel-identity', 'kel-gateway'],
               description: 'Kunci JWT HS256.',
             },
-            environment: 'dev-budget',
-            gcp_secret_name: 'dev-budget-jwt-secret',
+            environment: 'production',
+            gcp_secret_name: 'production-jwt-secret',
             status: 'pending',
             desired_secret_version: '7',
             applied_secret_version: '6',
