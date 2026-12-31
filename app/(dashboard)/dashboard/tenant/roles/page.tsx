@@ -6,16 +6,13 @@ import { RolesSkeleton } from './_components/RolesSkeleton';
 import { getAvailablePermissions, getTenantRoles } from './_queries/queries';
 
 export const metadata: Metadata = {
-  title: 'Roles & Permissions - Tenant Dashboard',
-  description: 'Manage custom roles and permission policies for tenant organization members.',
+  title: 'Peran & Izin - KelolaKelas',
+  description: 'Atur peran kustom dan kebijakan izin akses untuk anggota tim lembaga.',
   alternates: {
     canonical: '/dashboard/tenant/roles',
   },
 };
 
-/**
- * Async Server Component that fetches roles and permissions in parallel.
- */
 async function RolesContent() {
   const [availablePermissions, roles] = await Promise.all([
     getAvailablePermissions(),
@@ -23,41 +20,42 @@ async function RolesContent() {
   ]);
 
   return (
-    <div className="space-y-8">
-      {/* Role Creation Form Section */}
+    <div className="space-y-6">
+      {/* Existing Roles List shown first above the fold */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Create Custom Role
-          </h2>
-        </div>
-        <RoleCreationForm availablePermissions={availablePermissions} />
-      </section>
-
-      {/* Existing Roles List Section */}
-      <section className="pt-4 border-t border-gray-200 dark:border-gray-800">
         <RoleListTable roles={roles} availablePermissions={availablePermissions} />
       </section>
+
+      {/* Collapsible Custom Role Creation Form */}
+      <details className="rounded-2xl border border-[#dfe3d7] bg-white p-5 shadow-xs dark:border-[#24342d] dark:bg-[#16221e]">
+        <summary className="text-base font-bold text-[#17231f] dark:text-[#f2f5f1]">
+          Buat Peran Kustom Baru
+        </summary>
+        <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+          Pilih izin akses yang diperlukan untuk peran baru lembaga Anda.
+        </p>
+        <div className="mt-5">
+          <RoleCreationForm availablePermissions={availablePermissions} />
+        </div>
+      </details>
     </div>
   );
 }
 
 export default function TenantRolesPage() {
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      {/* Page Header */}
-      <div className="pb-4 border-b border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="w-full space-y-6">
+      <div className="pb-4 border-b border-[#dfe3d7] dark:border-[#24342d] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Roles &amp; Permission Management
+          <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
+            Manajemen Peran &amp; Izin
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-            Define fine-grained custom roles and access policies for your organization team members.
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Tentukan peran kustom dan kebijakan akses yang terukur untuk tim lembaga Anda.
           </p>
         </div>
       </div>
 
-      {/* Partial Prerendering Boundary */}
       <Suspense fallback={<RolesSkeleton />}>
         <RolesContent />
       </Suspense>

@@ -66,7 +66,7 @@ export function PaymentInstructionsPanel({
     return (
       <div className="rounded-2xl border border-[#dfe3d7] bg-[#f6f8f3] p-4" role="status">
         <p className="text-sm text-[#52615b]">{CHECKOUT_INSTRUCTIONS_FALLBACK_TEXT}</p>
-        <Link href="/dashboard/parent/enrollments" className="mt-2 inline-block text-sm font-bold text-[#617c35] underline">
+        <Link href="/dashboard/parent/enrollments" className="mt-2 inline-block text-sm font-bold text-[#486022] underline">
           Lihat riwayat enrollment
         </Link>
       </div>
@@ -77,7 +77,7 @@ export function PaymentInstructionsPanel({
 
   return (
     <div className="rounded-2xl border border-[#cfdcc3] bg-[#f4f8ec] p-4 sm:p-5" aria-live="polite">
-      <p className="text-sm font-bold uppercase tracking-[.14em] text-[#617c35]">Instruksi pembayaran · {channelLabel}</p>
+      <p className="text-sm font-bold uppercase tracking-[.14em] text-[#486022]">Instruksi pembayaran · {channelLabel}</p>
       {merchantOrderId && <p className="mt-1 text-sm text-[#52615b]">Nomor pesanan: <span className="font-semibold">{merchantOrderId}</span></p>}
       <p className="mt-1 text-sm text-[#52615b]">Nominal: <span className="font-semibold">{formatCurrency(amount, currency)}</span></p>
 
@@ -102,13 +102,13 @@ export function PaymentInstructionsPanel({
           )}
           {qrImage && (
             <details className="mt-2">
-              <summary className="cursor-pointer text-sm font-bold text-[#617c35]">Tidak dapat memindai? Lihat string QR</summary>
+              <summary className="cursor-pointer text-sm font-bold text-[#486022]">Tidak dapat memindai? Lihat string QR</summary>
               <p className="mt-1 font-mono text-xs break-all text-[#52615b]" data-testid="qris-string">{instructions.qrString}</p>
             </details>
           )}
           {instructions.appUrl && (
             <p className="mt-2 text-sm text-[#52615b]">
-              Atau buka aplikasi pembayaran: <a href={instructions.appUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#617c35] underline">Buka aplikasi pembayaran</a>
+              Atau buka aplikasi pembayaran: <a href={instructions.appUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#486022] underline">Buka aplikasi pembayaran</a>
             </p>
           )}
           <p className="mt-2 text-sm text-[#52615b]">Pindai sebelum {instructions.expiresLabel}.</p>
@@ -117,7 +117,7 @@ export function PaymentInstructionsPanel({
 
       <p className="mt-3 text-sm font-semibold text-[#365047]">Selesaikan pembayaran sebelum {instructions.expiresLabel}.</p>
       {statusHref && (
-        <Link href={statusHref} className="mt-2 inline-block rounded-xl bg-[#617c35] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#54682d]">
+        <Link href={statusHref} className="mt-2 inline-block rounded-xl bg-[#486022] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3a4e1b]">
           Periksa status pembayaran
         </Link>
       )}

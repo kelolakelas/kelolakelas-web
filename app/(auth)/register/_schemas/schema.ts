@@ -7,20 +7,20 @@ export const parentRegisterSchema = z.object({
   first_name: z
     .string()
     .trim()
-    .min(1, { message: 'First name is required.' }),
+    .min(1, { message: 'Nama depan wajib diisi.' }),
   last_name: z
     .string()
     .trim()
-    .min(1, { message: 'Last name is required.' }),
+    .min(1, { message: 'Nama belakang wajib diisi.' }),
   email: z
     .string()
     .trim()
-    .min(1, { message: 'Email address is required.' })
-    .email({ message: 'Please enter a valid email address.' }),
+    .min(1, { message: 'Alamat email wajib diisi.' })
+    .email({ message: 'Masukkan alamat email yang valid.' }),
   password: z
     .string()
-    .min(1, { message: 'Password is required.' })
-    .min(6, { message: 'Password must be at least 6 characters long.' }),
+    .min(1, { message: 'Password wajib diisi.' })
+    .min(6, { message: 'Password minimal 6 karakter.' }),
   phone: z
     .string()
     .trim()
@@ -39,20 +39,20 @@ export const tenantRegisterSchema = z.object({
   first_name: z
     .string()
     .trim()
-    .min(1, { message: 'First name is required.' }),
+    .min(1, { message: 'Nama depan wajib diisi.' }),
   last_name: z
     .string()
     .trim()
-    .min(1, { message: 'Last name is required.' }),
+    .min(1, { message: 'Nama belakang wajib diisi.' }),
   email: z
     .string()
     .trim()
-    .min(1, { message: 'Email address is required.' })
-    .email({ message: 'Please enter a valid email address.' }),
+    .min(1, { message: 'Alamat email wajib diisi.' })
+    .email({ message: 'Masukkan alamat email yang valid.' }),
   password: z
     .string()
-    .min(1, { message: 'Password is required.' })
-    .min(6, { message: 'Password must be at least 6 characters long.' }),
+    .min(1, { message: 'Password wajib diisi.' })
+    .min(6, { message: 'Password minimal 6 karakter.' }),
   phone: z
     .string()
     .trim()
@@ -60,7 +60,7 @@ export const tenantRegisterSchema = z.object({
   tenant_name: z
     .string()
     .trim()
-    .min(1, { message: 'Organization name is required.' }),
+    .min(1, { message: 'Nama lembaga wajib diisi.' }),
   tenant_address: z
     .string()
     .trim()

@@ -19,17 +19,14 @@ import type { Role } from './_schemas/schema';
 import { memberPageHref, parseMemberPage } from './_lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Member Management - Tenant Dashboard',
+  title: 'Anggota - KelolaKelas',
   description:
-    'Manage active tenant organization members, assign custom roles, and issue new invitations.',
+    'Kelola anggota aktif lembaga, atur peran, dan kirim undangan email.',
   alternates: {
     canonical: '/dashboard/tenant/members',
   },
 };
 
-/**
- * Async content component wrapped in Suspense boundary for Partial Prerendering (PPR).
- */
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
@@ -37,7 +34,14 @@ type Props = {
 async function MembersContent({ searchParams }: Props) {
   const nav = await readTenantNav();
   if (nav.state !== 'ok' || !nav.membership.permissions.includes('member:read')) {
-    return <section role="alert">Akses ditolak</section>;
+    return (
+      <section
+        role="alert"
+        className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm font-medium text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+      >
+        Akses ditolak
+      </section>
+    );
   }
   const canReadRoles = nav.membership.permissions.includes('role:read');
   const params = await searchParams;
@@ -58,9 +62,6 @@ async function MembersContent({ searchParams }: Props) {
   const membersRead = page === requestedPage
     ? initialMembersRead
     : await getTenantMembers(page);
-  // Hides the remove control on the signed-in user's own row (KEL-81). The
-  // token is only decoded here, not trusted: identity verifies it and refuses
-  // self-removal with 409 on its own.
   const currentUserId = getUserIdFromToken(
     (await cookies()).get(process.env.AUTH_COOKIE_NAME || 'auth_token')?.value
   );
@@ -68,24 +69,20 @@ async function MembersContent({ searchParams }: Props) {
   return (
     <div className="space-y-6">
       {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#dfe3d7] dark:border-[#24342d]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Tenant Member Management
+          <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
+            Manajemen Anggota
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            View active team members, configure role permissions, and issue email invitations.
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Lihat anggota tim aktif, atur peran dan izin akses, serta kirim undangan email.
           </p>
         </div>
 
         <InviteMemberModal roles={roles} />
       </div>
 
-      <Suspense fallback={null}>
-        <OwnerAccountRequests />
-      </Suspense>
-
-      {/* Members Table & Mobile Card View */}
+      {/* Members Table & Mobile Card View (above the fold!) */}
       <MembersTable members={membersRead.members} roles={roles} currentUserId={currentUserId} />
 
       {membersRead.pagination.total_pages > 1 && (
@@ -96,7 +93,7 @@ async function MembersContent({ searchParams }: Props) {
           {page > 1 ? (
             <Link
               href={memberPageHref(page - 1)}
-              className="inline-flex min-h-[44px] items-center text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
+              className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#486022] hover:underline dark:text-[#cbe65a]"
             >
               ← Sebelumnya
             </Link>
@@ -104,14 +101,14 @@ async function MembersContent({ searchParams }: Props) {
             <span />
           )}
 
-          <span className="text-xs text-gray-500 dark:text-gray-400">
+          <span className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
             Halaman {page} dari {membersRead.pagination.total_pages}
           </span>
 
           {page < membersRead.pagination.total_pages ? (
             <Link
               href={memberPageHref(page + 1)}
-              className="inline-flex min-h-[44px] items-center text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
+              className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#486022] hover:underline dark:text-[#cbe65a]"
             >
               Berikutnya →
             </Link>
@@ -123,6 +120,11 @@ async function MembersContent({ searchParams }: Props) {
 
       <Suspense fallback={<PendingInvitationsSkeleton />}>
         <PendingInvitationsContent read={invitationsRead} roles={roles} />
+      </Suspense>
+
+      {/* Secondary Creator-only workflow placed below member directory */}
+      <Suspense fallback={null}>
+        <OwnerAccountRequests />
       </Suspense>
     </div>
   );
@@ -140,7 +142,7 @@ async function PendingInvitationsContent({
 
 export default function TenantMembersPage({ searchParams }: Props) {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="w-full space-y-6">
       <Suspense fallback={<MembersSkeleton />}>
         <MembersContent searchParams={searchParams} />
       </Suspense>

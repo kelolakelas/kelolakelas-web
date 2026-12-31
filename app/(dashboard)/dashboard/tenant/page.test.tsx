@@ -66,7 +66,7 @@ describe('tenant overview greeting (KEL-171)', () => {
 
     const html = await render();
 
-    expect(html).toContain('>Welcome back, Owner<');
+    expect(html).toContain('>Selamat datang kembali, Owner<');
     expect(html).not.toContain('Welcome back, Tenant Admin');
   });
 
@@ -75,7 +75,7 @@ describe('tenant overview greeting (KEL-171)', () => {
 
     const html = await render();
 
-    expect(html).toContain('>Welcome back, Teacher<');
+    expect(html).toContain('>Selamat datang kembali, Teacher<');
     expect(html).not.toContain('Welcome back, Tenant Admin');
   });
 
@@ -84,9 +84,9 @@ describe('tenant overview greeting (KEL-171)', () => {
 
     const html = await render();
 
-    expect(html).toContain('>Welcome back<');
+    expect(html).toContain('>Selamat datang kembali<');
     expect(html).not.toContain('Welcome back, Tenant Admin');
-    expect(html).not.toContain('Welcome back, null');
+    expect(html).not.toContain('Selamat datang kembali, null');
   });
 
   it('shows no hardcoded system status, architecture panel, or API-keys copy', async () => {
@@ -104,9 +104,9 @@ describe('tenant overview greeting (KEL-171)', () => {
 
     const html = await render();
 
-    expect(html).toContain('Organization Management');
-    expect(html).toContain('Member Directory');
-    expect(html).toContain('Tenant Settings');
+    expect(html).toContain('Pengelolaan Lembaga');
+    expect(html).toContain('Direktori Anggota');
+    expect(html).toContain('Pengaturan Lembaga');
     expect(html).toContain('data-testid="metrics-stub"');
     expect(html).toContain('data-testid="sales-stub"');
   });
@@ -117,48 +117,48 @@ describe('overview administrative offers (KEL-192)', () => {
   it('shows the complete overview for an owner with all permissions', async () => {
     mockedReadTenantNav.mockResolvedValue(okNav('Owner'));
     const html = await render();
-    expect(html).toContain('Invite Member');
-    expect(html).toContain('Member Directory');
-    expect(html).toContain('Tenant Settings');
+    expect(html).toContain('Undang Anggota');
+    expect(html).toContain('Direktori Anggota');
+    expect(html).toContain('Pengaturan Lembaga');
     expect(html).toContain('metrics-stub');
   });
 
   it.each(['Teacher', 'Owner'])('uses grants rather than the %s role name', async (role) => {
     mockedReadTenantNav.mockResolvedValue(okNav(role, []));
     const html = await render();
-    for (const text of ['Invite Member', 'Member Directory', 'Tenant Settings', 'Organization Management', 'metrics-stub']) expect(html).not.toContain(text);
+    for (const text of ['Undang Anggota', 'Direktori Anggota', 'Pengaturan Lembaga', 'Pengelolaan Lembaga', 'metrics-stub']) expect(html).not.toContain(text);
     expect(html).toContain('sales-stub');
   });
 
   it.each(['api', 'forbidden', 'configuration'] as const)('stays neutral when membership is %s', async (state) => {
     mockedReadTenantNav.mockResolvedValue({ ...failedNav(), state });
     const html = await render();
-    for (const text of ['Invite Member', 'Member Directory', 'Tenant Settings', 'metrics-stub']) expect(html).not.toContain(text);
-    expect(html).toContain('>Welcome back<');
+    for (const text of ['Undang Anggota', 'Direktori Anggota', 'Pengaturan Lembaga', 'metrics-stub']) expect(html).not.toContain(text);
+    expect(html).toContain('>Selamat datang kembali<');
     expect(html).toContain('sales-stub');
   });
 
   it('offers only members to a custom role with member read access', async () => {
     mockedReadTenantNav.mockResolvedValue(okNav('Custom', ['member:read']));
     const html = await render();
-    expect(html).toContain('Member Directory');
-    expect(html).toContain('View team members');
-    expect(html).not.toContain('Invite Member');
-    expect(html).not.toContain('Tenant Settings');
+    expect(html).toContain('Direktori Anggota');
+    expect(html).toContain('Lihat anggota tim');
+    expect(html).not.toContain('Undang Anggota');
+    expect(html).not.toContain('Pengaturan Lembaga');
   });
 
   it('offers only settings to a custom role with tenant read access', async () => {
     mockedReadTenantNav.mockResolvedValue(okNav('Custom', ['tenant:read']));
     const html = await render();
-    expect(html).toContain('Tenant Settings');
-    expect(html).not.toContain('Member Directory');
-    expect(html).not.toContain('Invite Member');
+    expect(html).toContain('Pengaturan Lembaga');
+    expect(html).not.toContain('Direktori Anggota');
+    expect(html).not.toContain('Undang Anggota');
     expect(html).not.toContain('metrics-stub');
   });
 
   it('removes offers on the next read after permission revocation', async () => {
     mockedReadTenantNav.mockResolvedValueOnce(okNav('Owner')).mockResolvedValueOnce(okNav('Owner', []));
-    expect(await render()).toContain('Invite Member');
-    expect(await render()).not.toContain('Member Directory');
+    expect(await render()).toContain('Undang Anggota');
+    expect(await render()).not.toContain('Direktori Anggota');
   });
 });

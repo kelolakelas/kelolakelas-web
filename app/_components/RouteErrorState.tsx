@@ -36,7 +36,7 @@ const styles = {
     body: 'mt-3 text-[#52615b]',
     code: 'mt-3 text-sm text-[#65726c]',
     primary: 'min-h-11 rounded-xl bg-[#17231f] px-5 font-bold text-white',
-    secondary: 'inline-flex min-h-11 items-center rounded-xl border border-[#dfe3d7] bg-white px-5 font-bold text-[#617c35] hover:bg-[#eef4e8]',
+    secondary: 'inline-flex min-h-11 items-center rounded-xl border border-[#dfe3d7] bg-white px-5 font-bold text-[#486022] hover:bg-[#eef4e8]',
   },
   dashboard: {
     wrapper: '',

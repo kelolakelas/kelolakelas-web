@@ -8,9 +8,9 @@ import { ClassSkeleton } from './_components/ClassSkeleton';
 import { getCategories, getClasses, getSchedules } from './_queries/queries';
 
 export const metadata: Metadata = {
-  title: 'Class Management - Tenant Dashboard',
+  title: 'Kelas - KelolaKelas',
   description:
-    'Manage subject categories, course classes, capacity, pricing, and weekly schedules for your organization.',
+    'Kelola kategori mata pelajaran, kelas, harga, dan jadwal mingguan lembaga Anda.',
   alternates: {
     canonical: '/dashboard/tenant/classes',
   },
@@ -33,13 +33,13 @@ async function ClassesContent() {
   return (
     <div className="space-y-6">
       {/* Page Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#dfe3d7] dark:border-[#24342d]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Class & Academic Management
+          <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
+            Manajemen Kelas &amp; Akademik
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Configure subject categories, class pricing, student capacities, and recurring weekly timetables.
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Atur kategori mata pelajaran, harga kelas, kapasitas siswa, dan jadwal mingguan.
           </p>
         </div>
 

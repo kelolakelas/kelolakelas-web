@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import type { Permission, Role } from '../_lib/schema';
 import { DeleteRoleButton } from './DeleteRoleButton';
 import { RoleEditModal } from './RoleEditModal';
@@ -32,66 +33,66 @@ export function RoleListTable({ roles, availablePermissions = [] }: RoleListTabl
   return (
     <div className="space-y-4">
       {/* Filter Tabs Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 dark:border-gray-800 pb-3">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#dfe3d7] pb-3 sm:flex-row sm:items-center dark:border-[#24342d]">
         <div>
-          <h2 className="text-base font-bold text-gray-900 dark:text-gray-100">
-            Configured Tenant Roles ({roles.length})
+          <h2 className="text-base font-bold text-[#17231f] dark:text-[#f2f5f1]">
+            Peran Lembaga Terkonfigurasi ({roles.length})
           </h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Review built-in system roles and organization custom access policies.
+          <p className="mt-0.5 text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
+            Tinjau peran sistem bawaan dan kebijakan akses kustom lembaga Anda.
           </p>
         </div>
 
         {/* Tab Filters */}
-        <div className="inline-flex rounded-xl bg-gray-100 dark:bg-gray-800/80 p-1 border border-gray-200/50 dark:border-gray-700/50 text-xs">
+        <div className="inline-flex rounded-xl border border-[#dfe3d7] bg-[#e9eddf] p-1 text-xs dark:border-[#24342d] dark:bg-[#141f1b]">
           <button
             type="button"
             onClick={() => setFilterTab('all')}
-            className={`min-h-[36px] px-3 py-1.5 font-semibold rounded-lg transition-colors ${
+            className={`min-h-[36px] rounded-lg px-3 py-1.5 font-bold transition-colors ${
               filterTab === 'all'
-                ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-xs'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                ? 'bg-white text-[#17231f] shadow-xs dark:bg-[#22352b] dark:text-[#d9f25b]'
+                : 'text-[#4c5b47] hover:text-[#17231f] dark:text-[#b4c4bc] dark:hover:text-[#f2f5f1]'
             }`}
           >
-            All Roles ({roles.length})
+            Semua Peran ({roles.length})
           </button>
           <button
             type="button"
             onClick={() => setFilterTab('custom')}
-            className={`min-h-[36px] px-3 py-1.5 font-semibold rounded-lg transition-colors ${
+            className={`min-h-[36px] rounded-lg px-3 py-1.5 font-bold transition-colors ${
               filterTab === 'custom'
-                ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-xs'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                ? 'bg-white text-[#17231f] shadow-xs dark:bg-[#22352b] dark:text-[#d9f25b]'
+                : 'text-[#4c5b47] hover:text-[#17231f] dark:text-[#b4c4bc] dark:hover:text-[#f2f5f1]'
             }`}
           >
-            Custom ({roles.filter((r) => !r.is_system_role).length})
+            Kustom ({roles.filter((r) => !r.is_system_role).length})
           </button>
           <button
             type="button"
             onClick={() => setFilterTab('system')}
-            className={`min-h-[36px] px-3 py-1.5 font-semibold rounded-lg transition-colors ${
+            className={`min-h-[36px] rounded-lg px-3 py-1.5 font-bold transition-colors ${
               filterTab === 'system'
-                ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-xs'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                ? 'bg-white text-[#17231f] shadow-xs dark:bg-[#22352b] dark:text-[#d9f25b]'
+                : 'text-[#4c5b47] hover:text-[#17231f] dark:text-[#b4c4bc] dark:hover:text-[#f2f5f1]'
             }`}
           >
-            System ({roles.filter((r) => r.is_system_role).length})
+            Sistem ({roles.filter((r) => r.is_system_role).length})
           </button>
         </div>
       </div>
 
       {/* Role Cards List */}
       {filteredRoles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-gray-200 dark:border-gray-800 p-8 text-center space-y-2">
-          <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-            No roles found for this filter.
+        <div className="space-y-2 rounded-2xl border border-dashed border-[#c8d0c5] bg-white p-8 text-center dark:border-[#2f433a] dark:bg-[#16221e]">
+          <p className="text-sm font-bold text-[#17231f] dark:text-[#f2f5f1]">
+            Belum ada peran pada filter ini.
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            Try switching filter tabs or create a new custom role above.
+          <p className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
+            Ubah tab filter atau buat peran kustom baru di bagian bawah.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredRoles.map((role) => {
             const permissionsList = role.permissions || [];
             const isExpanded = expandedRoleId === role.id;
@@ -102,43 +103,41 @@ export function RoleListTable({ roles, availablePermissions = [] }: RoleListTabl
             return (
               <div
                 key={role.id}
-                className="flex flex-col justify-between rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-xs hover:border-gray-300 dark:hover:border-gray-700 transition-all"
+                className="flex flex-col justify-between rounded-2xl border border-[#dfe3d7] bg-white p-5 shadow-xs transition-all hover:border-[#486022]/40 dark:border-[#24342d] dark:bg-[#16221e] dark:hover:border-[#d9f25b]/40"
               >
                 <div className="space-y-3">
                   {/* Card Title & Type Badge */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 tracking-tight">
+                      <h3 className="text-sm font-bold tracking-tight text-[#17231f] dark:text-[#f2f5f1]">
                         {role.name}
                       </h3>
                       {role.description && (
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                        <p className="mt-1 line-clamp-2 text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
                           {role.description}
                         </p>
                       )}
                     </div>
 
                     <span
-                      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         role.is_system_role
-                          ? 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/50'
-                          : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50'
+                          ? 'bg-[#e4efe9] text-[#2f5246] dark:bg-[#1e352f] dark:text-[#9cd4be]'
+                          : 'bg-[#eef3dd] text-[#486022] dark:bg-[#22352b] dark:text-[#d9f25b]'
                       }`}
                     >
-                      {role.is_system_role ? 'System Role' : 'Custom Role'}
+                      {role.is_system_role ? 'Peran Sistem' : 'Peran Kustom'}
                     </span>
                   </div>
 
                   {/* Permission Count Indicator */}
-                  <div className="flex items-center gap-2 pt-1 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400">
-                    <svg className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
+                  <div className="flex items-center gap-2 border-t border-[#eef0e9] pt-2 text-xs text-[#4c5b47] dark:border-[#24342d] dark:text-[#b4c4bc]">
+                    <ShieldCheck size={15} aria-hidden="true" className="shrink-0 text-[#486022] dark:text-[#cbe65a]" />
                     <span>
-                      <strong className="font-semibold text-gray-900 dark:text-gray-100">
+                      <strong className="font-bold text-[#17231f] dark:text-[#f2f5f1]">
                         {permissionsList.length}
                       </strong>{' '}
-                      permissions granted
+                      izin diberikan
                     </span>
                   </div>
 
@@ -148,7 +147,7 @@ export function RoleListTable({ roles, availablePermissions = [] }: RoleListTabl
                       {displayPermissions.map((perm) => (
                         <span
                           key={perm.id || perm.name}
-                          className="inline-flex items-center rounded-md bg-gray-100 dark:bg-gray-800/80 px-2 py-0.5 text-[11px] font-medium text-gray-700 dark:text-gray-300"
+                          className="inline-flex items-center rounded-md border border-[#dfe3d7] bg-[#f4f6ef] px-2 py-0.5 text-[11px] font-medium text-[#2c3b31] dark:border-[#2b3d35] dark:bg-[#1c2b25] dark:text-[#d5e0da]"
                         >
                           {perm.name}
                         </span>
@@ -158,11 +157,12 @@ export function RoleListTable({ roles, availablePermissions = [] }: RoleListTabl
                         <button
                           type="button"
                           onClick={() => toggleExpand(role.id)}
-                          className="min-h-[32px] inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                          aria-expanded={isExpanded}
+                          className="inline-flex min-h-[28px] items-center rounded-md bg-[#eef3dd] px-2 py-0.5 text-[11px] font-bold text-[#486022] transition-colors hover:bg-[#e1eac7] dark:bg-[#22352b] dark:text-[#d9f25b]"
                         >
                           {isExpanded
-                            ? 'Show Less'
-                            : `+${permissionsList.length - 4} more`}
+                            ? 'Ringkas'
+                            : `+${permissionsList.length - 4} lainnya`}
                         </button>
                       )}
                     </div>
@@ -171,7 +171,7 @@ export function RoleListTable({ roles, availablePermissions = [] }: RoleListTabl
 
                 {/* Edit/Delete are offered for custom roles only; system roles are read-only. */}
                 {!role.is_system_role && (
-                  <div className="mt-4 flex items-center justify-end gap-2 border-t border-gray-100 dark:border-gray-800 pt-3">
+                  <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#eef0e9] pt-3 dark:border-[#24342d]">
                     <RoleEditModal role={role} availablePermissions={availablePermissions} />
                     <DeleteRoleButton role={role} />
                   </div>

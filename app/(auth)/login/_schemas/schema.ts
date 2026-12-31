@@ -7,12 +7,12 @@ export const loginSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, { message: 'Email address is required.' })
-    .email({ message: 'Please enter a valid email address.' }),
+    .min(1, { message: 'Alamat email wajib diisi.' })
+    .email({ message: 'Masukkan alamat email yang valid.' }),
   password: z
     .string()
-    .min(1, { message: 'Password is required.' })
-    .min(6, { message: 'Password must be at least 6 characters long.' }),
+    .min(1, { message: 'Password wajib diisi.' })
+    .min(6, { message: 'Password minimal 6 karakter.' }),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;

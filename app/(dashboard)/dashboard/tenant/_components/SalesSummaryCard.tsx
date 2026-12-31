@@ -2,7 +2,7 @@ import { formatCurrency } from '@/lib/payment-status';
 import { getTenantSalesSummary, type TenantSalesSummaryRead } from '../_queries/sales-summary';
 
 const CARD_CLASS =
-  'rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800/90 p-5 shadow-xs';
+  'rounded-2xl border border-[#dfe3d7] bg-white p-5 text-[#17231f] shadow-xs dark:border-[#24342d] dark:bg-[#16221e] dark:text-[#f2f5f1]';
 
 function formatDay(value: string) {
   // Billing's dates are UTC calendar days; format them in UTC so the label never shifts a day.
@@ -14,10 +14,10 @@ function formatDay(value: string) {
 function CardHeader({ period }: { period?: string }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+      <h2 className="text-xs font-bold uppercase tracking-wider text-[#4c5b47] dark:text-[#b4c4bc]">
         Penjualan Kelas
       </h2>
-      <span className="text-xs text-gray-500 dark:text-gray-400">{period ?? '30 hari terakhir'}</span>
+      <span className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">{period ?? '30 hari terakhir'}</span>
     </div>
   );
 }
@@ -27,12 +27,12 @@ function Notice({ tone, title, description }: { tone: 'muted' | 'warning' | 'err
     tone === 'error'
       ? 'text-red-700 dark:text-red-300'
       : tone === 'warning'
-        ? 'text-amber-700 dark:text-amber-300'
-        : 'text-gray-700 dark:text-gray-300';
+        ? 'text-amber-800 dark:text-amber-300'
+        : 'text-[#17231f] dark:text-[#f2f5f1]';
   return (
     <div className="mt-3" role={tone === 'error' ? 'alert' : 'status'}>
       <p className={`text-sm font-semibold ${color}`}>{title}</p>
-      <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{description}</p>
+      <p className="mt-1 text-xs text-[#4c5b47] dark:text-[#b4c4bc]">{description}</p>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function SalesSummaryView({ read }: { read: TenantSalesSummaryRead }) {
     return (
       <section className={CARD_CLASS} aria-label="Penjualan Kelas" data-state="empty">
         <CardHeader period={period} />
-        <Notice tone="muted" title="Belum ada penjualan." description="Tidak ada transaksi paid pada periode ini." />
+        <Notice tone="muted" title="Belum ada penjualan." description="Belum ada transaksi lunas pada periode ini." />
       </section>
     );
   }
@@ -82,20 +82,20 @@ export function SalesSummaryView({ read }: { read: TenantSalesSummaryRead }) {
         {read.totals.map((total) => (
           <div key={total.currency} className="contents" data-currency={total.currency}>
             <div>
-              <dt className="text-xs text-gray-500 dark:text-gray-400">Pendapatan kotor ({total.currency})</dt>
-              <dd className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100" data-field="gross">
+              <dt className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">Pendapatan kotor ({total.currency})</dt>
+              <dd className="text-2xl font-black tracking-tight tabular-nums text-[#17231f] dark:text-[#f2f5f1]" data-field="gross">
                 {formatCurrency(total.gross_amount, total.currency)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-gray-500 dark:text-gray-400">Pendapatan bersih ({total.currency})</dt>
-              <dd className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100" data-field="net">
+              <dt className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">Pendapatan bersih ({total.currency})</dt>
+              <dd className="text-2xl font-black tracking-tight tabular-nums text-[#17231f] dark:text-[#f2f5f1]" data-field="net">
                 {formatCurrency(total.net_amount, total.currency)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-gray-500 dark:text-gray-400">Transaksi paid ({total.currency})</dt>
-              <dd className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100" data-field="count">
+              <dt className="text-xs text-[#4c5b47] dark:text-[#b4c4bc]">Transaksi lunas ({total.currency})</dt>
+              <dd className="text-2xl font-black tracking-tight tabular-nums text-[#17231f] dark:text-[#f2f5f1]" data-field="count">
                 {total.transaction_count.toLocaleString('id-ID')}
               </dd>
             </div>
@@ -114,12 +114,12 @@ export function SalesSummarySkeleton() {
   return (
     <section className={`${CARD_CLASS} animate-pulse`} aria-label="Penjualan Kelas" aria-busy="true" data-state="loading">
       <div className="flex items-center justify-between">
-        <div className="h-4 w-28 rounded bg-gray-200 dark:bg-gray-700" />
-        <div className="h-3 w-24 rounded bg-gray-100 dark:bg-gray-700" />
+        <div className="h-4 w-28 rounded bg-[#e9eddf] dark:bg-[#24342d]" />
+        <div className="h-3 w-24 rounded bg-[#f2f4ec] dark:bg-[#1c2b25]" />
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-8 w-32 rounded-lg bg-gray-200 dark:bg-gray-700" />
+          <div key={i} className="h-8 w-32 rounded-lg bg-[#e9eddf] dark:bg-[#24342d]" />
         ))}
       </div>
       <span className="sr-only">Memuat ringkasan penjualan…</span>

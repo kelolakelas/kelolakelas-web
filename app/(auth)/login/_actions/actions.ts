@@ -39,7 +39,7 @@ export async function loginAction(
     return {
       success: false,
       values,
-      message: 'Validation failed. Please correct the errors in the form.',
+      message: 'Validasi gagal. Periksa kembali isian formulir Anda.',
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -66,10 +66,17 @@ export async function loginAction(
     const result = await response.json();
 
     if (!response.ok || result.status !== 'success' || !result.data?.token) {
+      const raw = typeof result.message === 'string' ? result.message : '';
+      const localized =
+        raw === 'Failed to log in' || raw === 'Request failed'
+          ? 'Gagal masuk. Silakan coba beberapa saat lagi.'
+          : raw === 'Invalid email or password'
+            ? 'Email atau password tidak sesuai. Silakan coba lagi.'
+            : raw || 'Email atau password tidak sesuai. Silakan coba lagi.';
       return {
         success: false,
         values,
-        message: result.message || 'Invalid email or password. Please try again.',
+        message: localized,
       };
     }
 
@@ -102,7 +109,7 @@ export async function loginAction(
       values,
       message:
         getGatewayConfigurationErrorMessage(error) ||
-        'An unexpected connection error occurred. Please try again later.',
+        'Terjadi kesalahan koneksi. Silakan coba beberapa saat lagi.',
     };
   }
 

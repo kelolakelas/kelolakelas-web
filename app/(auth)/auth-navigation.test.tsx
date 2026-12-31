@@ -23,7 +23,7 @@ describe('secondary authentication navigation', () => {
     expect(link.getAttribute('href')).toBe('/login');
     expect(link.closest('form')).toBeNull();
     expect(link.className).toContain('focus-visible:outline-2');
-    expect(getByRole('button', { name: query ? 'Organization Registration' : 'Parent Registration' }).getAttribute('aria-pressed')).toBe('true');
+    expect(getByRole('button', { name: query ? 'Lembaga' : 'Orang Tua' }).getAttribute('aria-pressed')).toBe('true');
     expect(actions.parent).not.toHaveBeenCalled();
     expect(actions.tenant).not.toHaveBeenCalled();
   });
@@ -31,7 +31,7 @@ describe('secondary authentication navigation', () => {
   it('keeps persona switching and existing query handling unchanged', () => {
     actions.query = 'from=invitation';
     const { getByRole } = render(<RegisterFormSwitch />);
-    fireEvent.click(getByRole('button', { name: 'Organization Registration' }));
+    fireEvent.click(getByRole('button', { name: 'Lembaga' }));
     expect(actions.push).toHaveBeenCalledWith('/register?from=invitation&type=tenant');
   });
 
@@ -44,7 +44,7 @@ describe('secondary authentication navigation', () => {
     expect(link.className).toContain('focus-visible:outline-2');
     expect(actions.login).not.toHaveBeenCalled();
     expect(getByRole('link', { name: 'Lupa password?' }).getAttribute('href')).toBe('/forgot-password');
-    expect(getByRole('link', { name: 'Platform admin sign in' }).getAttribute('href')).toBe('/platform/login');
+    expect(getByRole('link', { name: 'Masuk sebagai admin platform' }).getAttribute('href')).toBe('/platform/login');
     fireEvent.submit(container.querySelector('form')!);
     await waitFor(() => expect(getByRole('alert').textContent).toBe('Wrong password'));
     expect(getByRole('link', { name: 'Daftar' }).getAttribute('href')).toBe('/register');

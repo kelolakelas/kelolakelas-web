@@ -4,9 +4,9 @@ import { TenantProfileForm } from './_components/TenantProfileForm';
 import { getTenantSettings } from './_queries/queries';
 
 export const metadata: Metadata = {
-  title: 'Pengaturan Tenant - Tenant Dashboard',
+  title: 'Pengaturan - KelolaKelas',
   description:
-    'Perbarui profil dan lokasi tenant agar kelas tampil pada katalog publik dengan alamat yang benar.',
+    'Perbarui profil dan lokasi lembaga agar kelas tampil pada katalog publik dengan alamat yang benar.',
   alternates: {
     canonical: '/dashboard/tenant/settings',
   },
@@ -71,12 +71,12 @@ export default async function TenantSettingsPage() {
   if (result.error) {
     return (
       <div className="space-y-6">
-        <header className="pb-4 border-b border-gray-200 dark:border-gray-800">
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Pengaturan Tenant
+        <header className="pb-4 border-b border-[#dfe3d7] dark:border-[#24342d]">
+          <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
+            Pengaturan Lembaga
           </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Kelola profil dan lokasi tenant yang tampil pada katalog publik.
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Kelola profil dan lokasi lembaga yang tampil pada katalog publik.
           </p>
         </header>
 
@@ -89,34 +89,34 @@ export default async function TenantSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="pb-4 border-b border-gray-200 dark:border-gray-800">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-          Pengaturan Tenant
+      <header className="pb-4 border-b border-[#dfe3d7] dark:border-[#24342d]">
+        <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
+          Pengaturan Lembaga
         </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Kelola profil dan lokasi tenant yang tampil pada katalog publik.
+        <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+          Kelola profil dan lokasi lembaga yang tampil pada katalog publik.
         </p>
       </header>
 
-      <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 p-6 shadow-xs space-y-4">
+      <section className="rounded-2xl border border-[#dfe3d7] bg-white p-6 shadow-xs space-y-4 dark:border-[#24342d] dark:bg-[#16221e]">
         <div>
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-            Profil tenant
+          <h2 className="text-base font-bold text-[#17231f] dark:text-[#f2f5f1]">
+            Profil lembaga
           </h2>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Nama, telepon, alamat profil, dan deskripsi yang dilihat calon pembeli.
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Nama, telepon, alamat profil, dan deskripsi yang dilihat calon pendaftar.
           </p>
         </div>
         <TenantProfileForm key={profile.id} profile={profile} readOnly={false} />
       </section>
 
-      <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 p-6 shadow-xs space-y-4">
+      <section className="rounded-2xl border border-[#dfe3d7] bg-white p-6 shadow-xs space-y-4 dark:border-[#24342d] dark:bg-[#16221e]">
         <div>
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-            Lokasi tenant
+          <h2 className="text-base font-bold text-[#17231f] dark:text-[#f2f5f1]">
+            Lokasi lembaga
           </h2>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Lokasi menentukan apakah kelas tenant muncul pada pencarian katalog berbasis
+          <p className="mt-1 text-sm text-[#4c5b47] dark:text-[#b4c4bc]">
+            Lokasi menentukan apakah kelas lembaga muncul pada pencarian katalog berbasis
             radius.
           </p>
         </div>

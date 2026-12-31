@@ -128,7 +128,7 @@ describe('parent enrollment screen cancellation control', () => {
 
     const html = await render();
 
-    expect(html).toContain('Belum ada enrollment.');
+    expect(html).toContain('Belum ada pendaftaran kelas.');
     expect(html).not.toContain('Batalkan pendaftaran');
   });
 });

@@ -104,10 +104,10 @@ it('retains chosen dates and seconds and associates server range errors after fa
     errors: { valid_until: ['Valid-until must be on or after valid-from.'] },
   });
   const { container } = render(<VoucherForm />);
-  fireEvent.change(screen.getByLabelText(/Code/), {
+  fireEvent.change(screen.getByLabelText(/Kode voucher/), {
     target: { value: 'DATES' },
   });
-  fireEvent.change(screen.getByLabelText(/Discount value/), {
+  fireEvent.change(screen.getByLabelText(/Nilai diskon/), {
     target: { value: '10' },
   });
   fireEvent.change(screen.getByLabelText('Valid from date'), {
