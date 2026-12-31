@@ -65,6 +65,10 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
       ? 'connecting'
       : 'disconnected'
   );
+  const connectionRef = useRef(connection);
+  useEffect(() => {
+    connectionRef.current = connection;
+  }, [connection]);
   const [error, setError] = useState('');
   const errorRef = useRef(error);
   const errorSerial = useRef(0);
@@ -188,7 +192,8 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
     mounted.current = true;
     if (activeRef.current) void select(activeRef.current);
     const reconcile = () => { if (document.visibilityState !== 'hidden') void refresh(activeRef.current); };
-    const timer = setInterval(reconcile, 10000);
+    const poll = () => { if (connectionRef.current !== 'connected') reconcile(); };
+    const timer = setInterval(poll, 10000);
     window.addEventListener('focus', reconcile);
     document.addEventListener('visibilitychange', reconcile);
     return () => {
@@ -222,6 +227,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
         socket = new WebSocket(url);
         socket.onopen = () => {
           retry = 0;
+          connectionRef.current = 'connected';
           setConnection('connected');
           if (hasOpenedOnce || Boolean(errorRef.current)) {
             notifyChatUnreadChanged();
@@ -248,6 +254,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
         };
         socket.onclose = () => {
           if (!stopped) {
+            connectionRef.current = 'disconnected';
             setConnection('disconnected');
             schedule();
           }
@@ -256,6 +263,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
           socket?.close();
         };
       } catch {
+        connectionRef.current = 'disconnected';
         setConnection('disconnected');
         schedule();
       }

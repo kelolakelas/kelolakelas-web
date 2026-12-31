@@ -13,6 +13,7 @@ export function TenantContextBoundary({ scope, children }: { scope: string | nul
     if (scope && !installTenantActionGuard(scope) && parseContextChange(raw)?.phase !== 'switching') { window.location.replace('/dashboard/tenant'); return; }
     let stopped = false;
     async function reconcile() {
+      if (stopped || document.visibilityState === 'hidden') return;
       try {
         const current = await readBrowserTenantScope();
         if (stopped) return;
@@ -30,9 +31,16 @@ export function TenantContextBoundary({ scope, children }: { scope: string | nul
     const check = () => { void reconcile(); };
     window.addEventListener('focus', check);
     window.addEventListener('pageshow', check);
-    const timer = setInterval(check, 10000);
+    document.addEventListener('visibilitychange', check);
+    const timer = setInterval(check, 30000);
     check();
-    return () => { stopped = true; clearInterval(timer); window.removeEventListener('focus', check); window.removeEventListener('pageshow', check); };
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+      window.removeEventListener('focus', check);
+      window.removeEventListener('pageshow', check);
+      document.removeEventListener('visibilitychange', check);
+    };
   }, [scope, raw]);
 
   async function recover() {
