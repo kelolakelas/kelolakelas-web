@@ -1,16 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-/**
- * Tests for the tenant overview metric cards.
- *
- * - KEL-83: the Active Roles card must open the roles page, not the members page.
- * - KEL-84: Pending Invites counts the active invitations from the invitation
- *   list (expired ones excluded) instead of members with `status: 'pending'`.
- * - KEL-171: the hardcoded "System Status" / "Operational" card is gone —
- *   service health is never measured here, so only real counts stay.
- */
-
 const queries = vi.hoisted(() => ({
   getTenantMembers: vi.fn(),
   getTenantRoles: vi.fn(),
@@ -51,7 +41,7 @@ function setDefaults() {
 }
 
 function pendingInvitesCard(html: string) {
-  return html.split('<a ').find((card) => card.includes('Pending Invites')) ?? '';
+  return html.split('<a ').find((card) => card.includes('Undangan Tertunda')) ?? '';
 }
 
 function cardValue(card: string) {
@@ -69,7 +59,7 @@ describe('OverviewMetrics', () => {
 
     const activeRolesCard = html
       .split('<a ')
-      .find((card) => card.includes('Active Roles'));
+      .find((card) => card.includes('Peran Aktif'));
 
     expect(activeRolesCard).toContain('href="/dashboard/tenant/roles"');
   });
@@ -77,9 +67,7 @@ describe('OverviewMetrics', () => {
   it('keeps the Total Members card on the members page', async () => {
     setDefaults();
     const html = renderToStaticMarkup(await OverviewMetrics(fullAccess));
-
-    const membersCard = html.split('<a ').find((card) => card.includes('Total Members'));
-
+    const membersCard = html.split('<a ').find((card) => card.includes('Total Anggota'));
     expect(membersCard).toContain('href="/dashboard/tenant/members"');
   });
 
@@ -87,33 +75,22 @@ describe('OverviewMetrics', () => {
     setDefaults();
     queries.getTenantInvitations.mockResolvedValue({
       state: 'ok',
-      invitations: [
-        invitation('a', 'active'),
-        invitation('b', 'active'),
-        invitation('c', 'expired'),
-      ],
+      invitations: [invitation('a', 'active'), invitation('b', 'expired'), invitation('c', 'active')],
     });
-
-    const card = pendingInvitesCard(renderToStaticMarkup(await OverviewMetrics(fullAccess)));
-
-    expect(cardValue(card)).toBe('2');
+    expect(cardValue(pendingInvitesCard(renderToStaticMarkup(await OverviewMetrics(fullAccess))))).toBe('2');
   });
 
   it('no longer derives Pending Invites from member status', async () => {
     setDefaults();
     queries.getTenantMembers.mockResolvedValue({
-      members: [
-        { id: 'm1', email: 'm1@example.com', first_name: 'M', last_name: '1', status: 'pending' },
-      ],
+      members: [{ id: 'm1', status: 'pending' }],
       pagination: { total_items: 1 },
     });
-
-    const card = pendingInvitesCard(renderToStaticMarkup(await OverviewMetrics(fullAccess)));
-
-    expect(cardValue(card)).toBe('0');
+    queries.getTenantInvitations.mockResolvedValue({ state: 'ok', invitations: [] });
+    expect(cardValue(pendingInvitesCard(renderToStaticMarkup(await OverviewMetrics(fullAccess))))).toBe('0');
   });
 
-  it('shows a dash instead of a count when the invitation read is forbidden or fails', async () => {
+  it('shows a dash when invitations are forbidden or fail', async () => {
     setDefaults();
     queries.getTenantInvitations.mockResolvedValue({ state: 'forbidden' });
     expect(cardValue(pendingInvitesCard(renderToStaticMarkup(await OverviewMetrics(fullAccess))))).toBe('—');
@@ -126,15 +103,14 @@ describe('OverviewMetrics', () => {
     setDefaults();
     const html = renderToStaticMarkup(await OverviewMetrics(fullAccess));
 
-    expect(html).toContain('Total Members');
-    expect(html).toContain('Active Roles');
-    expect(html).toContain('Pending Invites');
+    expect(html).toContain('Total Anggota');
+    expect(html).toContain('Peran Aktif');
+    expect(html).toContain('Undangan Tertunda');
     expect(html).not.toContain('System Status');
     expect(html).not.toContain('Operational');
     expect(html).not.toContain('Services online');
   });
 });
-
 
 describe('overview metric permission gating (KEL-192)', () => {
   it('does not fetch or render administration counts for a teacher', async () => {
@@ -144,13 +120,13 @@ describe('overview metric permission gating (KEL-192)', () => {
   });
 
   it.each([
-    ['member:read', 'Total Members', 'getTenantMembers'],
-    ['role:read', 'Active Roles', 'getTenantRoles'],
+    ['member:read', 'Total Anggota', 'getTenantMembers'],
+    ['role:read', 'Peran Aktif', 'getTenantRoles'],
   ])('reads only the metric granted by %s', async (permission, title, reader) => {
     setDefaults();
     const html = renderToStaticMarkup(await OverviewMetrics({ permissions: [permission] }));
     expect(html).toContain(title);
-    for (const name of ['Total Members', 'Active Roles', 'Pending Invites']) {
+    for (const name of ['Total Anggota', 'Peran Aktif', 'Undangan Tertunda']) {
       if (name !== title) expect(html).not.toContain(name);
     }
     for (const [name, query] of Object.entries(queries)) {

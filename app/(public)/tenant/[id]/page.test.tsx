@@ -5,6 +5,8 @@ const { getPublicTenant, getCatalog } = vi.hoisted(() => ({ getPublicTenant: vi.
 vi.mock('@/lib/public-tenant', () => ({ getPublicTenant }));
 vi.mock('@/lib/catalog', () => ({ getCatalog, formatPrice: () => 'Rp100', scheduleLabels: () => [] }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); } }));
+vi.mock('next/headers', () => ({ cookies: vi.fn(async () => ({ get: vi.fn() })) }));
+vi.mock('@/lib/auth-session', () => ({ getSessionIdentityFromToken: vi.fn(() => null) }));
 const { default: Page, generateMetadata } = await import('./page');
 const props = { params: Promise.resolve({ id: 'tenant-1' }), searchParams: Promise.resolve({ page: '2' }) };
 

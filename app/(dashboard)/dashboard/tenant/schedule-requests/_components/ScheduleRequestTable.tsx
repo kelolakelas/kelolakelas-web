@@ -106,9 +106,9 @@ function EmptyState() {
           />
         </svg>
       </div>
-      <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+      <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
         Tidak ada permintaan jadwal pada status ini
-      </h3>
+      </h2>
       <p className="mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
         Ubah filter status untuk melihat permintaan jadwal lain.
       </p>

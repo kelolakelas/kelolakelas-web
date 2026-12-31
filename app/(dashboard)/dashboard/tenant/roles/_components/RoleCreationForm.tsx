@@ -171,7 +171,7 @@ export function RoleCreationForm({
         <button
           type="submit"
           disabled={isPending}
-          className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full sm:w-auto min-h-11 px-6 py-2.5 rounded-full bg-[#17231f] text-xs font-bold text-[#f8f7f3] shadow-xs hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]"
         >
           {isPending ? (
             <>

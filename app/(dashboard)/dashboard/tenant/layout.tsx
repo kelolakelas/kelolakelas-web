@@ -29,7 +29,7 @@ export default async function TenantLayout({ children }: TenantLayoutProps) {
     <TenantContextBoundary key={scope} scope={scope}>
     <ChatUnreadProvider scope={scope} enabled={nav.items.some(item => item.href === '/dashboard/tenant/chat')}>
       <PendingScheduleRequestProvider scope={scope} enabled={nav.items.some(item => item.href === '/dashboard/tenant/schedule-requests')}>
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+        <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] dark:bg-[#0f1613] dark:text-[#f2f5f1]">
           {/* Mobile Sticky Navigation Topbar */}
           <MobileNav {...navProps} />
 

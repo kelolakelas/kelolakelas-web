@@ -21,7 +21,7 @@ describe('tenant class category identity (KEL-190)', () => {
 
   it('searches by embedded category name even when the class name differs', () => {
     const view = render(<ClassListTable classes={[record]} categories={[]} schedules={[]} />);
-    const search = view.getByPlaceholderText(/search/i);
+    const search = view.getByLabelText(/cari kelas/i);
     fireEvent.change(search, { target: { value: 'mAtEmAtIkA' } });
     expect(view.getByRole('heading', { name: 'Algebra' })).toBeDefined();
     expect(view.getByRole('cell', { name: 'Algebra' })).toBeDefined();

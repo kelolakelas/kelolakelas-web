@@ -155,7 +155,7 @@ export function EnrollmentPanel({ classId, classType, privateSlotLimit, isParent
   }, []);
 
   if (!isParent) {
-    return <section className="mt-10 rounded-3xl border border-[#dfe3d7] bg-[#eef3dd] p-6"><h2 className="text-xl font-black">Siap mendaftar?</h2><p className="mt-2 text-[#52615b]">Masuk sebagai parent untuk memilih student dan melanjutkan ke checkout.</p><Link className="mt-5 inline-block rounded-xl bg-[#17231f] px-5 py-3 font-bold text-white" href={`/login?redirectTo=${encodeURIComponent(`/kelas/${classId}`)}`}>Masuk untuk mendaftar</Link></section>;
+    return <section className="mt-10 rounded-3xl border border-[#dfe3d7] bg-[#eef3dd] p-6"><h2 className="text-xl font-black">Siap mendaftar?</h2><p className="mt-2 text-[#52615b]">Masuk sebagai orang tua untuk memilih profil anak dan melanjutkan pendaftaran.</p><Link className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#17231f] px-6 py-2.5 font-bold text-[#f8f7f3] hover:bg-[#24352f]" href={`/login?redirectTo=${encodeURIComponent(`/kelas/${classId}`)}`}>Masuk untuk mendaftar</Link></section>;
   }
 
   if (studentError) return <section className="mt-10 rounded-3xl border border-[#f2c6c3] bg-white p-6" role="alert"><h2 className="text-xl font-black">Student belum dapat dimuat.</h2><p className="mt-2 text-[#52615b]">{studentError}</p><Link className="mt-4 inline-block font-bold text-[#617c35] underline" href="/dashboard/parent/students">Kelola student</Link></section>;

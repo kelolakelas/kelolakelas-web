@@ -238,7 +238,7 @@ function WizardDraft({
               type="button"
               disabled={pending}
               onClick={() => void save()}
-              className="min-h-[44px] rounded-xl bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+              className="min-h-11 rounded-full bg-[#17231f] px-5 py-2 text-sm font-bold text-[#f8f7f3] hover:bg-[#24352f] disabled:opacity-50 dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]"
             >
               {pending ? 'Checking…' : 'Retry Same Request'}
             </button>
@@ -374,7 +374,7 @@ export function ClassCreationWizard({
           setSaved('');
           setIsOpen(true);
         }}
-        className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#17231f] px-5 py-2.5 text-sm font-bold text-[#f8f7f3] hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]"
       >
         Create New Class
       </button>

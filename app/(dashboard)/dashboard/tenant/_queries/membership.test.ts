@@ -68,16 +68,16 @@ describe('readTenantNav (KEL-136)', () => {
     if (result.state !== 'ok') return;
     expect(result.roleName).toBe('Creator');
     expect(result.items.map((item) => item.label)).toEqual([
-      'Overview',
-      'Classes',
+      'Ringkasan',
+      'Kelas',
       'Sesi Saya',
       'Laporan',
-      'Enrollments',
-      'Schedule Requests',
+      'Pendaftaran',
+      'Permintaan Jadwal',
       'Chat',
-      'Members',
-      'Roles & Permissions',
-      'Settings',
+      'Anggota',
+      'Peran & Izin',
+      'Pengaturan',
     ]);
     expect(result.membership.role_name).toBe('Creator');
   });
@@ -105,10 +105,10 @@ describe('readTenantNav (KEL-136)', () => {
     if (result.state !== 'ok') return;
     expect(result.roleName).toBe('Teacher');
     const visible = result.items.map((item) => item.label);
-    expect(visible).toEqual(['Overview', 'Sesi Saya', 'Laporan']);
-    expect(visible).not.toContain('Members');
-    expect(visible).not.toContain('Roles & Permissions');
-    expect(visible).not.toContain('Settings');
+    expect(visible).toEqual(['Ringkasan', 'Sesi Saya', 'Laporan']);
+    expect(visible).not.toContain('Anggota');
+    expect(visible).not.toContain('Peran & Izin');
+    expect(visible).not.toContain('Pengaturan');
   });
 
   it('falls back to the minimum safe menu on an API error', async () => {
@@ -119,7 +119,7 @@ describe('readTenantNav (KEL-136)', () => {
     expect(result.state).toBe('api');
     expect(result.roleName).toBeNull();
     expect(result.membership).toBeNull();
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
   });
 
   it('falls back to the minimum safe menu when the membership is inactive (403)', async () => {
@@ -128,7 +128,7 @@ describe('readTenantNav (KEL-136)', () => {
     const result = await readTenantNav();
 
     expect(result.state).toBe('forbidden');
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
   });
 
   it('falls back to the minimum safe menu on a gateway failure', async () => {
@@ -137,7 +137,7 @@ describe('readTenantNav (KEL-136)', () => {
     const result = await readTenantNav();
 
     expect(result.state).toBe('api');
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
   });
 
   it('falls back to the minimum safe menu when the gateway is misconfigured', async () => {
@@ -146,7 +146,7 @@ describe('readTenantNav (KEL-136)', () => {
     const result = await readTenantNav();
 
     expect(result.state).toBe('configuration');
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
 
@@ -158,7 +158,7 @@ describe('readTenantNav (KEL-136)', () => {
     const result = await readTenantNav();
 
     expect(result.state).toBe('api');
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
   });
 
   it('returns only Overview for a custom role with no permissions', async () => {
@@ -174,6 +174,6 @@ describe('readTenantNav (KEL-136)', () => {
     expect(result.state).toBe('ok');
     if (result.state !== 'ok') return;
     expect(result.roleName).toBe('Staff');
-    expect(result.items.map((item) => item.label)).toEqual(['Overview']);
+    expect(result.items.map((item) => item.label)).toEqual(['Ringkasan']);
   });
 });

@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
+import { AuthShell } from '../_components/AuthShell';
 import { LoginForm } from './_components/LoginForm';
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
-  title: 'Login - KelolaKelas',
-  description: 'Sign in to access your KelolaKelas account and manage your courses.',
+  title: 'Masuk - KelolaKelas',
+  description: 'Masuk untuk mengakses akun KelolaKelas dan mengelola kelas Anda.',
   alternates: {
     canonical: `${appUrl}/login`,
   },
   openGraph: {
-    title: 'Login - KelolaKelas',
-    description: 'Sign in to access your KelolaKelas account and manage your courses.',
+    title: 'Masuk - KelolaKelas',
+    description: 'Masuk untuk mengakses akun KelolaKelas dan mengelola kelas Anda.',
     url: `${appUrl}/login`,
     siteName: 'KelolaKelas',
     type: 'website',
@@ -34,8 +35,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
-      <LoginForm registered={params.registered === '1'} reset={params.reset === '1'} redirectTo={params.redirectTo} />
-    </main>
+    <AuthShell maxWidth="md">
+      <LoginForm
+        registered={params.registered === '1'}
+        reset={params.reset === '1'}
+        redirectTo={params.redirectTo}
+      />
+    </AuthShell>
   );
 }

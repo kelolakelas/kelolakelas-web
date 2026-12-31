@@ -30,4 +30,8 @@ describe('globals.css cursor base rules (KEL-114)', () => {
     expect(css).not.toMatch(/(^|[\s,{])a[\s,{]/m);
     expect(css).not.toContain('opacity');
   });
+
+  it('memakai var(--font-geist-sans) pada body agar webfont Geist tidak tertimpa Arial', () => {
+    expect(css).toMatch(/body\s*\{[^}]*font-family:\s*var\(--font-geist-sans\)/);
+  });
 });

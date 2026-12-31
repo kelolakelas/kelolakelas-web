@@ -21,10 +21,10 @@ const initialState: VoucherActionResponse = {
 };
 
 const inputClass = (hasError: boolean) =>
-  `w-full min-h-[44px] rounded-xl border bg-white dark:bg-gray-900 px-3.5 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-hidden focus:ring-1 transition-colors ${
+  `w-full min-h-[44px] rounded-xl border bg-white px-3.5 text-sm text-[#17231f] placeholder:text-[#65726c] focus:outline-none focus:ring-2 transition-colors dark:bg-[#101916] dark:text-[#f2f5f1] dark:placeholder:text-[#8ea097] ${
     hasError
-      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-      : 'border-gray-200 dark:border-gray-800 focus:border-blue-500 focus:ring-blue-500'
+      ? 'border-red-500 focus:border-red-500 focus:ring-red-500/25'
+      : 'border-[#c8d0c5] hover:border-[#9aa896] focus:border-[#486022] focus:ring-[#486022]/25 dark:border-[#2f433a] dark:focus:border-[#d9f25b] dark:focus:ring-[#d9f25b]/25'
   }`;
 
 /**
@@ -102,9 +102,9 @@ export function VoucherForm({
         <div className="space-y-1.5">
           <label
             htmlFor={isEdit ? `voucher-code-${voucher.id}` : 'voucher-code'}
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Code <span className="text-red-500">*</span>
+            Kode voucher <span className="text-red-600">*</span>
           </label>
           <input
             id={isEdit ? `voucher-code-${voucher.id}` : 'voucher-code'}
@@ -112,25 +112,25 @@ export function VoucherForm({
             name="code"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="e.g. HEMAT10"
+            placeholder="Contoh: HEMAT10"
             maxLength={255}
             required={!isEdit}
             className={inputClass(!!errorFor('code'))}
           />
           {errorFor('code') && (
-            <p className="text-[11px] text-red-500 mt-1">{errorFor('code')}</p>
+            <p className="text-[11px] text-red-600 mt-1">{errorFor('code')}</p>
           )}
-          <p className="text-[11px] text-gray-400">
-            Unique per tenant, case-insensitive.
+          <p className="text-[11px] text-[#4c5b47] dark:text-[#b4c4bc]">
+            Unik per lembaga, tidak peka huruf besar/kecil.
           </p>
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor={isEdit ? `voucher-type-${voucher.id}` : 'voucher-type'}
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Discount type <span className="text-red-500">*</span>
+            Tipe diskon <span className="text-red-600">*</span>
           </label>
           <select
             id={isEdit ? `voucher-type-${voucher.id}` : 'voucher-type'}
@@ -140,11 +140,11 @@ export function VoucherForm({
             required={!isEdit}
             className={inputClass(!!errorFor('discount_type'))}
           >
-            <option value="percentage">Percentage (%)</option>
-            <option value="fixed_amount">Fixed amount (Rp)</option>
+            <option value="percentage">Persentase (%)</option>
+            <option value="fixed_amount">Nominal tetap (Rp)</option>
           </select>
           {errorFor('discount_type') && (
-            <p className="text-[11px] text-red-500 mt-1">
+            <p className="text-[11px] text-red-600 mt-1">
               {errorFor('discount_type')}
             </p>
           )}
@@ -153,9 +153,9 @@ export function VoucherForm({
         <div className="space-y-1.5">
           <label
             htmlFor={isEdit ? `voucher-value-${voucher.id}` : 'voucher-value'}
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Discount value <span className="text-red-500">*</span>
+            Nilai diskon <span className="text-red-600">*</span>
           </label>
           <input
             id={isEdit ? `voucher-value-${voucher.id}` : 'voucher-value'}
@@ -164,7 +164,7 @@ export function VoucherForm({
             value={discountValue}
             onChange={(e) => setDiscountValue(e.target.value)}
             placeholder={
-              discountType === 'percentage' ? '1 - 100' : 'e.g. 15000'
+              discountType === 'percentage' ? '1 - 100' : 'Contoh: 15000'
             }
             min={0}
             step="any"
@@ -172,7 +172,7 @@ export function VoucherForm({
             className={inputClass(!!errorFor('discount_value'))}
           />
           {errorFor('discount_value') && (
-            <p className="text-[11px] text-red-500 mt-1">
+            <p className="text-[11px] text-red-600 mt-1">
               {errorFor('discount_value')}
             </p>
           )}
@@ -181,9 +181,9 @@ export function VoucherForm({
         <div className="space-y-1.5">
           <label
             htmlFor={isEdit ? `voucher-min-${voucher.id}` : 'voucher-min'}
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Minimum transaction (Rp)
+            Minimum transaksi (Rp)
           </label>
           <input
             id={isEdit ? `voucher-min-${voucher.id}` : 'voucher-min'}
@@ -197,7 +197,7 @@ export function VoucherForm({
             className={inputClass(!!errorFor('min_transaction_amount'))}
           />
           {errorFor('min_transaction_amount') && (
-            <p className="text-[11px] text-red-500 mt-1">
+            <p className="text-[11px] text-red-600 mt-1">
               {errorFor('min_transaction_amount')}
             </p>
           )}
@@ -208,9 +208,9 @@ export function VoucherForm({
             htmlFor={
               isEdit ? `voucher-maxdisc-${voucher.id}` : 'voucher-maxdisc'
             }
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Maximum discount (Rp)
+            Maksimum diskon (Rp)
           </label>
           <input
             id={isEdit ? `voucher-maxdisc-${voucher.id}` : 'voucher-maxdisc'}
@@ -218,13 +218,13 @@ export function VoucherForm({
             name="max_discount_amount"
             value={maxDiscountAmount}
             onChange={(e) => setMaxDiscountAmount(e.target.value)}
-            placeholder="No cap"
+            placeholder="Tanpa batas"
             min={1}
             step={1}
             className={inputClass(!!errorFor('max_discount_amount'))}
           />
           {errorFor('max_discount_amount') && (
-            <p className="text-[11px] text-red-500 mt-1">
+            <p className="text-[11px] text-red-600 mt-1">
               {errorFor('max_discount_amount')}
             </p>
           )}
@@ -235,9 +235,9 @@ export function VoucherForm({
             htmlFor={
               isEdit ? `voucher-maxuses-${voucher.id}` : 'voucher-maxuses'
             }
-            className="block text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="block text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Maximum uses
+            Maksimum penggunaan
           </label>
           <input
             id={isEdit ? `voucher-maxuses-${voucher.id}` : 'voucher-maxuses'}
@@ -246,20 +246,20 @@ export function VoucherForm({
             value={maxUses}
             onChange={(e) => setMaxUses(e.target.value)}
             placeholder={
-              voucher ? `Used ${voucher.current_uses}× so far` : 'Unlimited'
+              voucher ? `Sudah dipakai ${voucher.current_uses}×` : 'Tanpa batas'
             }
             min={1}
             step={1}
             className={inputClass(!!errorFor('max_uses'))}
           />
           {errorFor('max_uses') && (
-            <p className="text-[11px] text-red-500 mt-1">
+            <p className="text-[11px] text-red-600 mt-1">
               {errorFor('max_uses')}
             </p>
           )}
           {isEdit && (
-            <p className="text-[11px] text-gray-400">
-              Cannot go below the {voucher.current_uses}× already used.
+            <p className="text-[11px] text-[#4c5b47] dark:text-[#b4c4bc]">
+              Tidak boleh kurang dari {voucher.current_uses}× yang sudah dipakai.
             </p>
           )}
         </div>
@@ -281,7 +281,7 @@ export function VoucherForm({
       </div>
 
       {isEdit && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-gray-200 dark:border-gray-800 px-3.5 py-3">
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#dfe3d7] px-3.5 py-3 dark:border-[#24342d]">
           <input
             id={`voucher-active-${voucher.id}`}
             type="checkbox"
@@ -289,7 +289,7 @@ export function VoucherForm({
             value="true"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="h-4 w-4 rounded accent-blue-600"
+            className="h-4 w-4 rounded accent-[#486022]"
           />
           {/* An unchecked checkbox submits nothing, so the hidden field pins
               the explicit false: deactivation must survive as a value, not as
@@ -297,12 +297,11 @@ export function VoucherForm({
           {!isActive && <input type="hidden" name="is_active" value="false" />}
           <label
             htmlFor={`voucher-active-${voucher.id}`}
-            className="text-xs font-semibold text-gray-700 dark:text-gray-300"
+            className="text-xs font-semibold text-[#17231f] dark:text-[#f2f5f1]"
           >
-            Active
-            <span className="block font-normal text-gray-500 dark:text-gray-400">
-              Turn off to deactivate instead of deleting — required once the
-              voucher has been used.
+            Aktif
+            <span className="block font-normal text-[#4c5b47] dark:text-[#b4c4bc]">
+              Matikan untuk menonaktifkan voucher tanpa menghapus (wajib jika voucher sudah pernah dipakai).
             </span>
           </label>
         </div>
@@ -313,18 +312,18 @@ export function VoucherForm({
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] rounded-xl border border-gray-200 bg-white px-4 text-xs font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="min-h-11 rounded-full border border-[#c8d0c5] bg-white px-5 text-xs font-bold text-[#17231f] hover:bg-[#f4f6ef] dark:border-[#2f433a] dark:bg-[#101916] dark:text-[#f2f5f1] dark:hover:bg-[#1c2b25]"
           >
-            Cancel
+            Batal
           </button>
         )}
         <button
           type="submit"
           disabled={isPending}
           aria-busy={isPending}
-          className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-11 rounded-full bg-[#17231f] px-5 text-xs font-bold text-[#f8f7f3] transition-colors hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]"
         >
-          {isPending ? 'Saving…' : isEdit ? 'Save changes' : 'Create voucher'}
+          {isPending ? 'Menyimpan…' : isEdit ? 'Simpan perubahan' : 'Buat voucher'}
         </button>
       </div>
     </form>

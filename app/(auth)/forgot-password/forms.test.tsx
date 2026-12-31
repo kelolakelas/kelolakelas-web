@@ -44,7 +44,7 @@ describe('password reset screens', () => {
     const { RegisterFormSwitch } = await import('../register/_components/RegisterFormSwitch');
     const html = renderToStaticMarkup(<RegisterFormSwitch />);
     expect(html.match(/<h1/g)).toHaveLength(1);
-    expect(html).toContain('aria-label="Registration type"');
+    expect(html).toContain('aria-label="Jenis pendaftaran"');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('aria-pressed="false"');
   });

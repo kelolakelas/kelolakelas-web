@@ -1,14 +1,17 @@
+export type NavGroup = 'Utama' | 'Akademik' | 'Operasional & Keuangan' | 'Tim & Pengaturan';
+
 export interface NavItem {
   readonly label: string;
   readonly href: string;
   readonly description?: string;
+  readonly group?: NavGroup;
 }
 
 /**
  * The single source of truth for which permission a tenant navigation item needs
  * (KEL-136). The backend stays the access authority; this map only decides what
  * the dashboard offers. `null` marks an item every member of a tenant sees
- * (Overview), so a caller cannot turn it off by passing an empty list.
+ * (Ringkasan), so a caller cannot turn it off by passing an empty list.
  *
  * Permission names come from the identity seeder
  * (`seeders/000001_default_permissions_and_roles.sql`); do not invent new ones.
@@ -31,68 +34,81 @@ export const NAV_ITEM_PERMISSIONS: Readonly<Record<string, string | null>> = {
 
 export const TENANT_NAV_ITEMS: readonly NavItem[] = [
   {
-    label: 'Overview',
+    label: 'Ringkasan',
     href: '/dashboard/tenant',
-    description: 'Dashboard metrics & quick actions',
+    description: 'Metrik dashboard dan akses cepat',
+    group: 'Utama',
   },
   {
-    label: 'Classes',
+    label: 'Kelas',
     href: '/dashboard/tenant/classes',
-    description: 'Manage subject categories, classes & schedules',
+    description: 'Kelola kategori, kelas, dan jadwal',
+    group: 'Akademik',
   },
   {
     label: 'Sesi Saya',
     href: '/dashboard/tenant/sessions',
     description: 'Lihat sesi mengajar Anda dan catat kehadiran',
+    group: 'Akademik',
   },
   {
     label: 'Laporan',
     href: '/dashboard/tenant/reports',
     description: 'Tulis dan kelola laporan evaluasi siswa',
+    group: 'Akademik',
   },
   {
-    label: 'Enrollments',
+    label: 'Pendaftaran',
     href: '/dashboard/tenant/enrollments',
-    description: 'Monitor student enrollments and payment status',
+    description: 'Pantau pendaftaran siswa dan status pembayaran',
+    group: 'Operasional & Keuangan',
   },
   {
-    label: 'Schedule Requests',
+    label: 'Permintaan Jadwal',
     href: '/dashboard/tenant/schedule-requests',
-    description: 'Review private schedule requests from parents',
+    description: 'Tinjau usulan jadwal kelas privat dari orang tua',
+    group: 'Operasional & Keuangan',
   },
   {
-    label: 'Vouchers',
+    label: 'Voucher',
     href: '/dashboard/tenant/vouchers',
-    description: 'Manage discounts and voucher usage',
+    description: 'Kelola diskon dan penggunaan voucher',
+    group: 'Operasional & Keuangan',
   },
   {
     label: 'Transaksi',
     href: '/dashboard/tenant/transactions',
     description: 'Filter transaksi dan unduh CSV',
+    group: 'Operasional & Keuangan',
   },
   {
     label: 'Keuangan',
     href: '/dashboard/tenant/finance',
     description: 'Saldo, mutasi, rekening, dan penarikan',
+    group: 'Operasional & Keuangan',
   },
   {
     label: 'Chat',
     href: '/dashboard/tenant/chat',
-    description: 'Read and reply to conversations',
+    description: 'Baca dan balas percakapan',
+    group: 'Tim & Pengaturan',
   },
   {
-    label: 'Members',
+    label: 'Anggota',
     href: '/dashboard/tenant/members',
-    description: 'Manage organization team members',
+    description: 'Kelola anggota tim lembaga',
+    group: 'Tim & Pengaturan',
   },
   {
-    label: 'Roles & Permissions',
+    label: 'Peran & Izin',
     href: '/dashboard/tenant/roles',
-    description: 'Configure custom roles and permission policies',
+    description: 'Atur peran kustom dan kebijakan akses',
+    group: 'Tim & Pengaturan',
   },
   {
-    label: 'Settings',
+    label: 'Pengaturan',
     href: '/dashboard/tenant/settings',
-    description: 'Organization profile & configuration',
+    description: 'Profil dan lokasi lembaga',
+    group: 'Tim & Pengaturan',
   },
 ] as const;

@@ -56,7 +56,7 @@ export async function registerParent(
     return {
       success: false,
       values,
-      message: 'Validation failed. Please check the form errors.',
+      message: 'Validasi gagal. Periksa kembali isian formulir Anda.',
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -76,16 +76,17 @@ export async function registerParent(
     const result = await response.json();
 
     if (!response.ok || result.status !== 'success') {
+      const raw = typeof result.message === 'string' ? result.message : '';
       return {
         success: false,
         values,
-        message: result.message || 'Registration failed. Please try again.',
+        message: raw === 'Request failed' ? 'Pendaftaran gagal. Silakan coba beberapa saat lagi.' : raw || 'Pendaftaran gagal. Silakan coba lagi.',
       };
     }
 
     return {
       success: true,
-      message: 'Parent account registered successfully. Please sign in to continue.',
+      message: 'Akun orang tua berhasil dibuat. Silakan masuk untuk melanjutkan.',
       redirectTo: '/login?registered=1',
     };
   } catch (error) {
@@ -95,7 +96,7 @@ export async function registerParent(
       values,
       message:
         getGatewayConfigurationErrorMessage(error) ||
-        'An unexpected connection error occurred. Please try again later.',
+        'Terjadi kesalahan koneksi. Silakan coba beberapa saat lagi.',
     };
   }
 }
@@ -134,7 +135,7 @@ export async function registerTenant(
     return {
       success: false,
       values,
-      message: 'Validation failed. Please check the form errors.',
+      message: 'Validasi gagal. Periksa kembali isian formulir Anda.',
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -154,10 +155,11 @@ export async function registerTenant(
     const result = await response.json();
 
     if (!response.ok || result.status !== 'success') {
+      const raw = typeof result.message === 'string' ? result.message : '';
       return {
         success: false,
         values,
-        message: result.message || 'Tenant registration failed. Please try again.',
+        message: raw === 'Request failed' ? 'Pendaftaran lembaga gagal. Silakan coba beberapa saat lagi.' : raw || 'Pendaftaran lembaga gagal. Silakan coba lagi.',
       };
     }
 
@@ -184,7 +186,7 @@ export async function registerTenant(
 
     return {
       success: true,
-      message: 'Tenant account registered successfully.',
+      message: 'Akun lembaga berhasil dibuat.',
       redirectTo: '/dashboard/tenant',
     };
   } catch (error) {
@@ -194,7 +196,7 @@ export async function registerTenant(
       values,
       message:
         getGatewayConfigurationErrorMessage(error) ||
-        'An unexpected connection error occurred. Please try again later.',
+        'Terjadi kesalahan koneksi. Silakan coba beberapa saat lagi.',
     };
   }
 }

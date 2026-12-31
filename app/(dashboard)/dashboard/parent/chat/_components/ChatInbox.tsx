@@ -381,30 +381,39 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
   const active = conversations.find((c) => c.id === activeId);
   const activeMessages = active && activeId && !loading[activeId] ? messages[activeId] || [] : [];
   const loadingMessages = Boolean(activeId && loading[activeId]);
-  const buttonClass =
-    'min-h-11 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800';
+  const panelClass = tenant
+    ? 'border-[#dfe3d7] bg-white text-[#17231f] dark:border-[#24342d] dark:bg-[#16221e] dark:text-[#f2f5f1]'
+    : 'border-[#dfe3d7] bg-white text-[#17231f]';
+  const dividerClass = tenant ? 'border-[#eef0e9] dark:border-[#24342d]' : 'border-[#eef0e9]';
+  const mutedClass = tenant ? 'text-[#4c5b47] dark:text-[#b4c4bc]' : 'text-[#4c5b47]';
+  const primaryButtonClass = tenant
+    ? 'min-h-11 rounded-full bg-[#17231f] px-4 py-2 text-sm font-bold text-[#f8f7f3] hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]'
+    : 'min-h-11 rounded-full bg-[#17231f] px-4 py-2 text-sm font-bold text-[#f8f7f3] hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] disabled:cursor-not-allowed disabled:opacity-50';
+  const buttonClass = tenant
+    ? 'min-h-11 rounded-full border border-[#c8d0c5] px-4 py-2 text-sm font-semibold text-[#17231f] transition hover:bg-[#f4f6ef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2f433a] dark:text-[#f2f5f1] dark:hover:bg-[#1c2b25]'
+    : 'min-h-11 rounded-full border border-[#c8d0c5] px-4 py-2 text-sm font-semibold text-[#17231f] transition hover:bg-[#f4f6ef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] disabled:cursor-not-allowed disabled:opacity-50';
 
   return (
     <section
       aria-label="Chat inbox"
-      className="grid min-w-0 gap-4 text-gray-900 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] dark:text-gray-100"
+      className={`grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] ${tenant ? 'text-[#17231f] dark:text-[#f2f5f1]' : 'text-[#17231f]'}`}
     >
-      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:h-[min(42rem,calc(100dvh-9rem))] lg:min-h-80 dark:border-gray-800 dark:bg-gray-900">
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
+      <div className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border shadow-sm lg:h-[min(42rem,calc(100dvh-9rem))] lg:min-h-80 ${panelClass}`}>
+        <div className={`flex shrink-0 flex-wrap items-center justify-between gap-3 border-b p-4 ${dividerClass}`}>
           <h2 className="text-lg font-bold">Percakapan</h2>
           {tenant && (
             <button
               type="button"
               disabled={busy}
               onClick={() => void startStaff()}
-              className="min-h-11 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50"
+              className={primaryButtonClass}
             >
               {busy ? 'Membuka…' : 'Mulai chat admin'}
             </button>
           )}
         </div>
         {conversations.length === 0 && !error && !refreshing && (
-          <p className="p-5 text-sm text-gray-600 dark:text-gray-400">
+          <p className={`p-5 text-sm ${mutedClass}`}>
             Belum ada percakapan. Percakapan baru akan tampil di sini.
           </p>
         )}
@@ -416,20 +425,27 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
             const notification = isNotificationConversation(conversation);
             const tenantLabel = conversationTenantLabel(conversation);
             const selected = activeId === conversation.id;
+            const itemClass = selected
+              ? tenant
+                ? 'border-[#b8c746] bg-[#eef3dd] dark:border-[#d9f25b]/60 dark:bg-[#22352b]'
+                : 'border-[#b8c746] bg-[#eef3dd]'
+              : tenant
+                ? 'border-[#dfe3d7] hover:bg-[#f4f6ef] dark:border-[#24342d] dark:hover:bg-[#1c2b25]'
+                : 'border-[#dfe3d7] hover:bg-[#f4f6ef]';
             return (
               <li key={conversation.id} className="min-w-0">
                 <button
                   type="button"
                   aria-current={selected ? 'true' : undefined}
                   onClick={() => void select(conversation.id)}
-                  className={`w-full min-w-0 rounded-xl border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${selected ? 'border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950' : 'border-gray-200 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800'}`}
+                  className={`w-full min-w-0 rounded-xl border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] ${itemClass}`}
                 >
                   <span className="flex min-w-0 items-center gap-2 font-semibold">
                     {notification && (
                       <BellRing
                         size={16}
                         aria-hidden="true"
-                        className="shrink-0 text-green-800 dark:text-green-300"
+                        className="shrink-0 text-[#486022]"
                       />
                     )}
                     <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">
@@ -437,16 +453,16 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
                     </span>
                   </span>
                   {tenantLabel && (
-                    <span className="mt-2 inline-block max-w-full rounded-full bg-green-50 px-2 py-1 text-xs font-semibold text-green-900 [overflow-wrap:anywhere] dark:bg-green-950 dark:text-green-200">
+                    <span className={`mt-2 inline-block max-w-full rounded-full bg-[#e9f5df] px-2 py-1 text-xs font-semibold text-[#356318] [overflow-wrap:anywhere] ${tenant ? 'dark:bg-[#1e352f] dark:text-[#9cd4be]' : ''}`}>
                       {tenantLabel}
                     </span>
                   )}
                   {conversation.unread_count > 0 && (
-                    <span className="mt-2 inline-block rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-900 dark:bg-blue-900 dark:text-blue-100">
+                    <span className={`mt-2 inline-block rounded-full bg-[#fff3ca] px-2 py-1 text-xs font-bold text-[#76520b] ${tenant ? 'dark:bg-[#3a3017] dark:text-[#f4d474]' : ''}`}>
                       {conversation.unread_count} belum dibaca
                     </span>
                   )}
-                  <span className="mt-1 block truncate text-sm text-gray-600 dark:text-gray-400">
+                  <span className={`mt-1 block truncate text-sm ${mutedClass}`}>
                     {conversation.last_message?.body || 'Belum ada pesan'}
                   </span>
                 </button>
@@ -454,7 +470,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
             );
           })}
         </ul>
-        {hasMoreConversations && <div className="border-t border-gray-200 p-3 dark:border-gray-800">
+        {hasMoreConversations && <div className={`border-t p-3 ${dividerClass}`}>
           <button type="button" disabled={refreshing} aria-busy={refreshing} className={buttonClass}
             onClick={() => { void refresh(activeRef.current, pages.current + 1); }}>
             Muat percakapan lebih lama
@@ -465,9 +481,9 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
 
       <section
         aria-label="Percakapan aktif"
-        className="flex h-[min(42rem,calc(100dvh-9rem))] min-h-80 min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        className={`flex h-[min(42rem,calc(100dvh-9rem))] min-h-80 min-w-0 flex-col overflow-hidden rounded-2xl border shadow-sm ${panelClass}`}
       >
-        <div className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
+        <div className={`flex shrink-0 flex-wrap items-start justify-between gap-3 border-b p-4 ${dividerClass}`}>
           <div className="min-w-0 flex-1">
             <h2 className="line-clamp-2 font-bold [overflow-wrap:anywhere]">
               {active ? chatTitle(active) : 'Pilih percakapan'}
@@ -475,7 +491,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
             <p
               role="status"
               aria-label="Koneksi chat"
-              className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400"
+              className={`mt-1 text-xs leading-relaxed ${mutedClass}`}
             >
               {connection === 'connected'
                 ? 'Terhubung'
@@ -495,7 +511,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
         {error && (
           <p
             role="alert"
-            className="mx-4 mt-3 shrink-0 rounded-lg bg-red-50 p-3 text-sm text-red-800 [overflow-wrap:anywhere] dark:bg-red-950 dark:text-red-200"
+            className={`mx-4 mt-3 shrink-0 rounded-xl border border-[#f2c6c3] bg-[#fde8e7] p-3 text-sm text-[#7a1b14] [overflow-wrap:anywhere] ${tenant ? 'dark:border-red-900 dark:bg-red-950 dark:text-red-200' : ''}`}
           >
             {error}
           </p>
@@ -513,18 +529,18 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
           aria-label="Pesan"
           aria-busy={loadingMessages}
           tabIndex={0}
-          className="min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600"
+          className="min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#486022]"
         >
           {loadingMessages && activeMessages.length === 0 ? (
             <li
               role="status"
-              className="py-8 text-center text-sm text-gray-600 dark:text-gray-400"
+              className={`py-8 text-center text-sm ${mutedClass}`}
             >
               Memuat pesan…
             </li>
           ) : (
             activeMessages.length === 0 && (
-              <li className="py-8 text-center text-sm text-gray-600 dark:text-gray-400">
+              <li className={`py-8 text-center text-sm ${mutedClass}`}>
                 {active
                   ? isNotificationConversation(active)
                     ? 'Belum ada notifikasi.'
@@ -536,19 +552,30 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
           {activeMessages.map((message) => {
             const system = isSystemMessage(message);
             const own = message.sender_user_id === userId;
+            const bubbleClass = system
+              ? tenant
+                ? 'mx-auto border-[#c6dfc0] bg-[#e9f5df] dark:border-[#2c4f3d] dark:bg-[#1e352f]'
+                : 'mx-auto border-[#c6dfc0] bg-[#e9f5df]'
+              : own
+                ? tenant
+                  ? 'ml-auto border-[#b8c746] bg-[#eef3dd] dark:border-[#4b6327] dark:bg-[#22352b]'
+                  : 'ml-auto border-[#b8c746] bg-[#eef3dd]'
+                : tenant
+                  ? 'border-[#dfe3d7] bg-[#f4f6ef] dark:border-[#2b3d35] dark:bg-[#1c2b25]'
+                  : 'border-[#dfe3d7] bg-[#f4f6ef]';
             return (
               <li
                 key={message.id}
-                className={`w-fit min-w-0 max-w-[95%] rounded-xl border p-3 sm:max-w-[85%] ${system ? 'mx-auto border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950' : own ? 'ml-auto border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950' : 'border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800'}`}
+                className={`w-fit min-w-0 max-w-[95%] rounded-xl border p-3 sm:max-w-[85%] ${bubbleClass}`}
               >
-                <p className="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400">
+                <p className={`mb-1 text-xs font-semibold ${mutedClass}`}>
                   {senderLabel(message, userId)}
                 </p>
                 <p className="whitespace-pre-wrap text-sm leading-relaxed [overflow-wrap:anywhere]">
                   {message.body}
                 </p>
                 {message.delivery === 'sending' && (
-                  <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                  <p className={`mt-2 text-xs ${mutedClass}`}>
                     Mengirim…
                   </p>
                 )}
@@ -556,7 +583,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
                   <button
                     type="button"
                     onClick={() => retry(message)}
-                    className="mt-2 min-h-11 rounded-lg px-2 text-sm font-semibold text-red-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-red-300"
+                    className={`mt-2 min-h-11 rounded-lg px-2 text-sm font-semibold text-red-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] ${tenant ? 'dark:text-red-300' : ''}`}
                   >
                     Gagal dikirim — Coba lagi
                   </button>
@@ -567,19 +594,19 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
         </ol>
         {active &&
           (isNotificationConversation(active) ? (
-            <p className="shrink-0 border-t border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 dark:border-gray-800 dark:bg-gray-800 dark:text-gray-300">
+            <p className={`shrink-0 border-t p-4 text-sm ${dividerClass} ${mutedClass} ${tenant ? 'bg-[#f4f6ef] dark:bg-[#1c2b25]' : 'bg-[#f4f6ef]'}`}>
               Percakapan notifikasi bersifat satu arah — pesan sistem hanya
               dapat dibaca.
             </p>
           ) : (
             <form
               onSubmit={submit}
-              className="flex shrink-0 flex-wrap items-end gap-2 border-t border-gray-200 p-3 sm:p-4 dark:border-gray-800"
+              className={`flex shrink-0 flex-wrap items-end gap-2 border-t p-3 sm:p-4 ${dividerClass}`}
             >
               <div className="min-w-0 flex-1 basis-40">
                 <label
                   htmlFor="chat-message"
-                  className="mb-1 block text-xs font-semibold text-gray-600 dark:text-gray-400"
+                  className={`mb-1 block text-xs font-semibold ${mutedClass}`}
                 >
                   Pesan
                 </label>
@@ -589,14 +616,14 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
                   onChange={(event) => setDraft(event.target.value)}
                   maxLength={2000}
                   rows={2}
-                  className="block max-h-32 min-h-11 w-full resize-y rounded-lg border border-gray-300 bg-white p-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-600 dark:bg-gray-950"
+                  className={`block max-h-32 min-h-11 w-full resize-y rounded-xl border border-[#c8d0c5] bg-white p-2 text-base text-[#17231f] placeholder:text-[#65726c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] ${tenant ? 'dark:border-[#2f433a] dark:bg-[#101916] dark:text-[#f2f5f1] dark:placeholder:text-[#8ea097]' : ''}`}
                   placeholder="Tulis pesan"
                 />
               </div>
               <button
                 type="submit"
                 disabled={!draft.trim()}
-                className="min-h-11 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className={primaryButtonClass}
               >
                 Kirim
               </button>

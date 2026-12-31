@@ -57,7 +57,7 @@ describe('StudentsManager', () => {
   });
 
   it('renders the empty state when the parent has no students', () => {
-    expect(renderList([])).toContain('Belum ada profil student.');
+    expect(renderList([])).toContain('Belum ada profil anak.');
   });
 });
 

@@ -43,7 +43,7 @@ describe('auth forms preserve non-secret input after React action reset', () => 
   it('removes registered banner on login error without losing redirectTo', async () => {
     actions.login.mockResolvedValue({ success: false, message: 'Wrong password', values: { email: parentValues.email } });
     const { container, queryByRole, getByRole } = render(<LoginForm registered redirectTo="/kelas" />);
-    expect(getByRole('status').textContent).toContain('Account created successfully');
+    expect(getByRole('status').textContent).toContain('Akun berhasil dibuat');
     fireEvent.submit(container.querySelector('form')!);
     await waitFor(() => expect(getByRole('alert').textContent).toBe('Wrong password'));
     expect(queryByRole('status')).toBeNull();

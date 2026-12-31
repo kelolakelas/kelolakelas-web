@@ -3,8 +3,8 @@ import { StudentsManager } from './_components/StudentsManager';
 import { getStudents } from './_queries/queries';
 
 export const metadata: Metadata = {
-  title: 'Student Saya - KelolaKelas',
-  description: 'Kelola profil student milik parent untuk enrollment kelas.',
+  title: 'Profil Anak - KelolaKelas',
+  description: 'Kelola profil anak milik orang tua untuk pendaftaran kelas.',
 };
 
 export default async function ParentStudentsPage() {

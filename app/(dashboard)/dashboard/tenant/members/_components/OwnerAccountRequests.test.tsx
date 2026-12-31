@@ -16,7 +16,7 @@ it('shows the form and pending/approved/rejected status only after an authorized
   expect(html).toContain('Owner Account Request');
   expect(html).toContain('request-form');
   for (const status of ['pending', 'approved', 'rejected']) expect(html).toContain(`${status}@example.test`);
-  expect(html).toContain('Rejection reason: Not allowed');
+  expect(html).toContain('Alasan penolakan: Not allowed');
   expect(html).toContain('&lt;script&gt;');
 });
 
@@ -34,5 +34,5 @@ it('shows a readable failure without a submit form when the read is unavailable'
 
 it('handles an empty request list', async () => {
   vi.mocked(readCreatorRequests).mockResolvedValue({ status: 200, message: '', data: [] });
-  expect(renderToStaticMarkup(await OwnerAccountRequests())).toContain('No requests yet.');
+  expect(renderToStaticMarkup(await OwnerAccountRequests())).toContain('Belum ada pengajuan akun pemilik.');
 });

@@ -126,9 +126,9 @@ function EmptyState({ isFiltered }: { isFiltered: boolean }) {
           />
         </svg>
       </div>
-      <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+      <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
         {isFiltered ? 'Tidak ada enrollment pada status ini' : 'Belum ada enrollment'}
-      </h3>
+      </h2>
       <p className="mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
         {isFiltered
           ? 'Ubah atau atur ulang filter status untuk melihat enrollment lain.'

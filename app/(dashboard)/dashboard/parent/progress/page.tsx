@@ -82,7 +82,7 @@ export default async function ParentProgressPage({ searchParams }: Props) {
       <main className="min-h-screen bg-[#f8f7f3] px-5 py-10 text-[#17231f] sm:px-8">
         <div className="mx-auto max-w-5xl">
           <header className="border-b border-[#dfe3d7] pb-7">
-            <p className="text-sm font-bold uppercase tracking-[.16em] text-[#617c35]">Profil parent</p>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-[#486022]">Profil parent</p>
             <h1 className="mt-2 text-4xl font-black tracking-[-.055em]">Jadwal &amp; progres anak</h1>
           </header>
           <section className="mt-8 rounded-3xl border border-dashed border-[#c8d0c5] bg-white p-10 text-center">
@@ -90,7 +90,7 @@ export default async function ParentProgressPage({ searchParams }: Props) {
             <p className="mx-auto mt-2 max-w-md text-[#52615b]">
               Tambahkan profil anak terlebih dahulu agar jadwal, kehadiran, dan laporannya dapat ditampilkan.
             </p>
-            <Link href="/dashboard/parent/students" className="mt-5 inline-block rounded-xl bg-[#617c35] px-5 py-3 font-bold text-white">
+            <Link href="/dashboard/parent/students" className="mt-5 inline-block rounded-xl bg-[#486022] px-5 py-3 font-bold text-white">
               Kelola profil anak
             </Link>
           </section>
@@ -131,7 +131,7 @@ export default async function ParentProgressPage({ searchParams }: Props) {
     <main className="min-h-screen bg-[#f8f7f3] px-5 py-10 text-[#17231f] sm:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="border-b border-[#dfe3d7] pb-7">
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-[#617c35]">Profil parent</p>
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-[#486022]">Profil parent</p>
           <h1 className="mt-2 text-4xl font-black tracking-[-.055em]">Jadwal &amp; progres anak</h1>
           <p className="mt-3 max-w-2xl text-[#52615b]">
             Sesi dua minggu ke depan, riwayat kehadiran, dan laporan perkembangan anak.
@@ -243,7 +243,7 @@ export default async function ParentProgressPage({ searchParams }: Props) {
                     {isProgressUuid(report.id) && (
                       <Link
                         href={`/dashboard/parent/progress/reports/${report.id}?student=${encodeURIComponent(selectedId)}`}
-                        className="rounded-xl border border-[#dfe3d7] px-4 py-2 text-sm font-bold text-[#617c35] hover:bg-[#eef4e8]"
+                        className="rounded-xl border border-[#dfe3d7] px-4 py-2 text-sm font-bold text-[#486022] hover:bg-[#eef4e8]"
                       >
                         Lihat detail
                       </Link>

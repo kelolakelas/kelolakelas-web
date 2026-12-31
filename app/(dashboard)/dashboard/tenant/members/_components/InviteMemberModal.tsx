@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Plus, X } from 'lucide-react';
 import type { ActionResponse } from '../_actions/actions';
 import type { Role } from '../_schemas/schema';
 import { InviteMemberForm } from './InviteMemberForm';
@@ -26,33 +27,31 @@ export function InviteMemberModal({ roles }: InviteMemberModalProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#17231f] px-5 py-2.5 text-sm font-bold text-[#f8f7f3] shadow-xs transition-colors hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022] dark:bg-[#d9f25b] dark:text-[#17231f] dark:hover:bg-[#cde84c]"
       >
-        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-        </svg>
-        <span>Invite Member</span>
+        <Plus size={18} aria-hidden="true" />
+        <span>Undang Anggota</span>
       </button>
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-gray-800 p-6 shadow-2xl border border-gray-200 dark:border-gray-700 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-700">
+          <div className="w-full max-w-lg space-y-4 rounded-2xl border border-[#dfe3d7] bg-white p-6 text-[#17231f] shadow-2xl dark:border-[#24342d] dark:bg-[#16221e] dark:text-[#f2f5f1]">
+            <div className="flex items-start justify-between gap-3 border-b border-[#eef0e9] pb-3 dark:border-[#24342d]">
               <div>
-                <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                  Invite New Member
+                <h2 className="text-lg font-bold text-[#17231f] dark:text-[#f2f5f1]">
+                  Undang Anggota Baru
                 </h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Send an email invitation to add a team member to your tenant organization.
+                <p className="mt-0.5 text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
+                  Kirim undangan email untuk menambahkan anggota tim ke lembaga Anda.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700"
-                aria-label="Close invitation modal"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#4c5b47] hover:bg-[#f4f6ef] dark:text-[#b4c4bc] dark:hover:bg-[#1c2b25]"
+                aria-label="Tutup modal undangan"
               >
-                ✕
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
 

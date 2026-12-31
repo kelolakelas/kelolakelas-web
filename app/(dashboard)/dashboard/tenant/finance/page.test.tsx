@@ -18,7 +18,7 @@ beforeEach(() => {
 describe('finance page', () => {
   it('renders read-only wallet and ledger without fetching or offering withdrawal controls', async () => {
     const output = await html();
-    expect(output).toContain('Tersedia:');
+    expect(output).toContain('Tersedia');
     expect(output).toContain('Belum ada mutasi');
     expect(output).not.toContain('Ajukan penarikan');
     expect(accounts).not.toHaveBeenCalled();

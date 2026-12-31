@@ -24,40 +24,44 @@ export function RegisterFormSwitch() {
   };
 
   return (
-    <div className="w-full max-w-xl space-y-6">
-      <div role="group" aria-label="Registration type" className="flex w-full rounded-xl bg-gray-200/80 p-1 border border-gray-200">
+    <div className="w-full space-y-5">
+      <div
+        role="group"
+        aria-label="Jenis pendaftaran"
+        className="flex w-full rounded-full border border-[#dfe3d7] bg-[#e9eddf] p-1"
+      >
         <button
           type="button"
           onClick={() => handleToggle('parent')}
           aria-pressed={!isTenant}
-          className={`flex min-h-[44px] flex-1 items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+          className={`flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2 text-sm font-bold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f] ${
             !isTenant
-              ? 'bg-white text-indigo-600 shadow-xs'
-              : 'text-gray-600 hover:text-gray-900'
+              ? 'bg-white text-[#17231f] shadow-xs'
+              : 'text-[#4c5b47] hover:text-[#17231f]'
           }`}
         >
-          Parent Registration
+          Orang Tua
         </button>
         <button
           type="button"
           onClick={() => handleToggle('tenant')}
           aria-pressed={isTenant}
-          className={`flex min-h-[44px] flex-1 items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+          className={`flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2 text-sm font-bold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f] ${
             isTenant
-              ? 'bg-white text-indigo-600 shadow-xs'
-              : 'text-gray-600 hover:text-gray-900'
+              ? 'bg-white text-[#17231f] shadow-xs'
+              : 'text-[#4c5b47] hover:text-[#17231f]'
           }`}
         >
-          Organization Registration
+          Lembaga
         </button>
       </div>
 
       {isTenant ? <TenantRegisterForm /> : <ParentRegisterForm />}
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-[#52615b]">
         Sudah punya akun?{' '}
         <Link
           href="/login"
-          className="inline-flex min-h-11 items-center font-semibold text-indigo-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className="inline-flex min-h-11 items-center font-bold text-[#486022] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022]"
         >
           Masuk
         </Link>

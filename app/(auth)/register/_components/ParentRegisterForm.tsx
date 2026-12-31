@@ -3,12 +3,20 @@
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
+import { PasswordInput } from '../../_components/PasswordInput';
 import { registerParent, type ActionResponse } from '../_actions/actions';
 
 const initialState: ActionResponse = {
   success: false,
   message: '',
 };
+
+const baseInputClass =
+  'min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm font-normal text-[#17231f] placeholder:text-[#65726c] transition-colors focus:outline-none focus:ring-2';
+const validInputClass =
+  'border-[#c8d0c5] hover:border-[#9aa896] focus:border-[#486022] focus:ring-[#486022]/25';
+const errorInputClass =
+  'border-red-500 focus:border-red-600 focus:ring-red-500/25';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -18,12 +26,12 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       aria-disabled={pending}
-      className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-base font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+      className="flex min-h-12 w-full items-center justify-center rounded-full bg-[#17231f] px-5 py-3 text-sm font-bold text-[#f8f7f3] shadow-xs transition-colors hover:bg-[#24352f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f] disabled:opacity-60"
     >
       {pending ? (
         <span className="inline-flex items-center gap-2">
           <svg
-            className="h-5 w-5 animate-spin text-white"
+            className="h-4 w-4 animate-spin text-[#f8f7f3]"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -43,10 +51,10 @@ function SubmitButton() {
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             />
           </svg>
-          Registering Parent...
+          Mendaftarkan akun...
         </span>
       ) : (
-        'Register as Parent'
+        'Daftar sebagai Orang Tua'
       )}
     </button>
   );
@@ -63,20 +71,20 @@ export function ParentRegisterForm() {
   }, [state.success, state.redirectTo, router]);
 
   return (
-    <div className="w-full rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:p-8">
-      <div className="mb-6 text-center sm:text-left">
-        <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
-          Register as Parent
+    <div className="w-full rounded-3xl border border-[#dfe3d7] bg-white p-6 text-[#17231f] shadow-sm sm:p-8">
+      <div className="mb-6 text-left">
+        <h1 className="text-2xl font-black tracking-[-0.03em] text-[#17231f]">
+          Daftar sebagai Orang Tua
         </h1>
-        <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-          Create an account to manage your students and courses
+        <p className="mt-1.5 text-sm text-[#52615b]">
+          Buat akun untuk mengelola profil siswa dan pendaftaran kelas.
         </p>
       </div>
 
       {state.message && !state.success && (
         <div
           role="alert"
-          className="mb-6 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 sm:p-4 sm:text-sm"
+          className="mb-6 rounded-2xl border border-[#f2c6c3] bg-[#fde8e7] p-4 text-sm text-[#7a1b14]"
         >
           <p className="font-medium">{state.message}</p>
         </div>
@@ -85,52 +93,46 @@ export function ParentRegisterForm() {
       <form action={formAction} noValidate className="space-y-4 sm:space-y-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="first_name" className="block text-xs font-medium text-gray-700 mb-1 sm:text-sm">
-              First Name <span className="text-red-500">*</span>
+            <label htmlFor="first_name" className="mb-1.5 block text-sm font-semibold text-[#17231f]">
+              Nama depan <span className="text-red-600">*</span>
             </label>
             <input
               id="first_name"
               name="first_name"
               defaultValue={state.values?.first_name ?? ''}
               type="text"
+              autoComplete="given-name"
               required
               aria-invalid={Boolean(state.errors?.first_name)}
               aria-describedby={state.errors?.first_name ? 'first_name-error' : undefined}
-              className={`min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm font-normal text-gray-900 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-600 transition-colors ${
-                state.errors?.first_name
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 hover:border-gray-400'
-              }`}
-              placeholder="John"
+              className={`${baseInputClass} ${state.errors?.first_name ? errorInputClass : validInputClass}`}
+              placeholder="Budi"
             />
             {state.errors?.first_name && (
-              <p id="first_name-error" className="mt-1 text-xs text-red-600">
+              <p id="first_name-error" className="mt-1.5 text-xs font-medium text-red-700">
                 {state.errors.first_name[0]}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="last_name" className="block text-xs font-medium text-gray-700 mb-1 sm:text-sm">
-              Last Name <span className="text-red-500">*</span>
+            <label htmlFor="last_name" className="mb-1.5 block text-sm font-semibold text-[#17231f]">
+              Nama belakang <span className="text-red-600">*</span>
             </label>
             <input
               id="last_name"
               name="last_name"
               defaultValue={state.values?.last_name ?? ''}
               type="text"
+              autoComplete="family-name"
               required
               aria-invalid={Boolean(state.errors?.last_name)}
               aria-describedby={state.errors?.last_name ? 'last_name-error' : undefined}
-              className={`min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm font-normal text-gray-900 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-600 transition-colors ${
-                state.errors?.last_name
-                  ? 'border-red-500 focus:ring-red-500'
-                  : 'border-gray-300 hover:border-gray-400'
-              }`}
-              placeholder="Doe"
+              className={`${baseInputClass} ${state.errors?.last_name ? errorInputClass : validInputClass}`}
+              placeholder="Santoso"
             />
             {state.errors?.last_name && (
-              <p id="last_name-error" className="mt-1 text-xs text-red-600">
+              <p id="last_name-error" className="mt-1.5 text-xs font-medium text-red-700">
                 {state.errors.last_name[0]}
               </p>
             )}
@@ -138,8 +140,8 @@ export function ParentRegisterForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-xs font-medium text-gray-700 mb-1 sm:text-sm">
-            Email Address <span className="text-red-500">*</span>
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-[#17231f]">
+            Alamat email <span className="text-red-600">*</span>
           </label>
           <input
             id="email"
@@ -150,49 +152,43 @@ export function ParentRegisterForm() {
             required
             aria-invalid={Boolean(state.errors?.email)}
             aria-describedby={state.errors?.email ? 'email-error' : undefined}
-            className={`min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm font-normal text-gray-900 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-600 transition-colors ${
-              state.errors?.email
-                ? 'border-red-500 focus:ring-red-500'
-                : 'border-gray-300 hover:border-gray-400'
-            }`}
-            placeholder="parent@example.com"
+            className={`${baseInputClass} ${state.errors?.email ? errorInputClass : validInputClass}`}
+            placeholder="orangtua@contoh.id"
           />
           {state.errors?.email && (
-            <p id="email-error" className="mt-1 text-xs text-red-600">
+            <p id="email-error" className="mt-1.5 text-xs font-medium text-red-700">
               {state.errors.email[0]}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-xs font-medium text-gray-700 mb-1 sm:text-sm">
-            Password <span className="text-red-500">*</span>
+          <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-[#17231f]">
+            Password <span className="text-red-600">*</span>
           </label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             autoComplete="new-password"
             required
             aria-invalid={Boolean(state.errors?.password)}
-            aria-describedby={state.errors?.password ? 'password-error' : undefined}
-            className={`min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm font-normal text-gray-900 placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-600 transition-colors ${
-              state.errors?.password
-                ? 'border-red-500 focus:ring-red-500'
-                : 'border-gray-300 hover:border-gray-400'
-            }`}
-            placeholder="••••••••"
+            aria-describedby={state.errors?.password ? 'password-error' : 'password-hint'}
+            className={`${baseInputClass} ${state.errors?.password ? errorInputClass : validInputClass}`}
+            placeholder="Buat password akun"
           />
+          <p id="password-hint" className="mt-1.5 text-xs text-[#4c5b47]">
+            Minimal 6 karakter.
+          </p>
           {state.errors?.password && (
-            <p id="password-error" className="mt-1 text-xs text-red-600">
+            <p id="password-error" className="mt-1 text-xs font-medium text-red-700">
               {state.errors.password[0]}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-xs font-medium text-gray-700 mb-1 sm:text-sm">
-            Phone Number <span className="text-gray-400">(Optional)</span>
+          <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-[#17231f]">
+            Nomor telepon <span className="font-normal text-[#4c5b47]">(Opsional)</span>
           </label>
           <input
             id="phone"
@@ -202,11 +198,11 @@ export function ParentRegisterForm() {
             autoComplete="tel"
             aria-invalid={Boolean(state.errors?.phone)}
             aria-describedby={state.errors?.phone ? 'phone-error' : undefined}
-            className="min-h-[44px] w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm font-normal text-gray-900 placeholder-gray-400 hover:border-gray-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-600 transition-colors"
-            placeholder="+1 (555) 000-0000"
+            className={`${baseInputClass} ${validInputClass}`}
+            placeholder="0812-3456-7890"
           />
           {state.errors?.phone && (
-            <p id="phone-error" className="mt-1 text-xs text-red-600">
+            <p id="phone-error" className="mt-1.5 text-xs font-medium text-red-700">
               {state.errors.phone[0]}
             </p>
           )}

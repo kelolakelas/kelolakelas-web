@@ -94,19 +94,19 @@ function labels(items: readonly { label: string }[]): string[] {
 describe('filterTenantNavItems (KEL-136)', () => {
   it('shows the full menu to Creator as before', () => {
     expect(labels(filterTenantNavItems(CREATOR_PERMISSIONS))).toEqual([
-      'Overview',
-      'Classes',
+      'Ringkasan',
+      'Kelas',
       'Sesi Saya',
       'Laporan',
-      'Enrollments',
-      'Schedule Requests',
-      'Vouchers',
+      'Pendaftaran',
+      'Permintaan Jadwal',
+      'Voucher',
       'Transaksi',
       'Keuangan',
       'Chat',
-      'Members',
-      'Roles & Permissions',
-      'Settings',
+      'Anggota',
+      'Peran & Izin',
+      'Pengaturan',
     ]);
   });
 
@@ -118,31 +118,31 @@ describe('filterTenantNavItems (KEL-136)', () => {
     // The backend still enforces every area.
     const visible = labels(filterTenantNavItems(TEACHER_PERMISSIONS));
 
-    expect(visible).toEqual(['Overview', 'Sesi Saya', 'Laporan']);
-    expect(visible).not.toContain('Members');
-    expect(visible).not.toContain('Roles & Permissions');
-    expect(visible).not.toContain('Settings');
+    expect(visible).toEqual(['Ringkasan', 'Sesi Saya', 'Laporan']);
+    expect(visible).not.toContain('Anggota');
+    expect(visible).not.toContain('Peran & Izin');
+    expect(visible).not.toContain('Pengaturan');
   });
 
   it('renders only Overview for a custom role with no permissions', () => {
-    expect(labels(filterTenantNavItems([]))).toEqual(['Overview']);
+    expect(labels(filterTenantNavItems([]))).toEqual(['Ringkasan']);
   });
 
   it('renders only Overview when no permissions were read at all', () => {
     for (const permissions of [null, undefined] as const) {
-      expect(labels(filterTenantNavItems(permissions))).toEqual(['Overview']);
+      expect(labels(filterTenantNavItems(permissions))).toEqual(['Ringkasan']);
     }
   });
 
   it('keeps Overview visible even for an unknown permission set', () => {
-    expect(labels(filterTenantNavItems(['billing:read']))).toEqual(['Overview', 'Transaksi', 'Keuangan']);
-    expect(labels(filterTenantNavItems(['billing:withdraw']))).toEqual(['Overview']);
+    expect(labels(filterTenantNavItems(['billing:read']))).toEqual(['Ringkasan', 'Transaksi', 'Keuangan']);
+    expect(labels(filterTenantNavItems(['billing:withdraw']))).toEqual(['Ringkasan']);
   });
 });
 
 describe('MINIMUM_SAFE_NAV_ITEMS (KEL-136 error fallback)', () => {
   it('contains only Overview', () => {
-    expect(labels(MINIMUM_SAFE_NAV_ITEMS)).toEqual(['Overview']);
+    expect(labels(MINIMUM_SAFE_NAV_ITEMS)).toEqual(['Ringkasan']);
   });
 
   it('offers an explanatory error message for the nav error state', () => {

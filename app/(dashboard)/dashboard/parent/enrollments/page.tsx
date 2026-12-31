@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChatUnreadBadge } from '@/components/chat/ChatUnreadBadge';
 import { PaymentInstructionsPanel } from '@/app/_components/PaymentInstructionsPanel';
 import { canCancelEnrollment } from '@/lib/enrollment-cancellation';
 import { canReviewEnrollment } from '@/lib/reviews';
@@ -12,7 +11,7 @@ import { CancelEnrollmentButton } from './_components/CancelEnrollmentButton';
 import { ReviewForm } from './_components/ReviewForm';
 import { getEnrollmentHistory } from './_queries/queries';
 
-export const metadata: Metadata = { title: 'Status enrollment - KelolaKelas', description: 'Status enrollment dan pembayaran parent.' };
+export const metadata: Metadata = { title: 'Kelas Saya - KelolaKelas', description: 'Status pendaftaran kelas dan pembayaran orang tua.' };
 
 const tones = { neutral: 'bg-[#eef3f1] text-[#365047]', success: 'bg-[#e9f5df] text-[#356318]', warning: 'bg-[#fff3d6] text-[#815d00]', danger: 'bg-[#fde9e7] text-[#9b2922]' };
 
@@ -31,14 +30,10 @@ export default async function ParentEnrollmentHistoryPage() {
   return (
     <main className="min-h-screen bg-[#f8f7f3] px-5 py-10 text-[#17231f] sm:px-8">
       <div className="mx-auto max-w-4xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/kelas" className="text-sm font-bold text-[#617c35] hover:underline">← Kembali ke katalog</Link>
-          <Link href="/dashboard/parent/chat" className="text-sm font-bold text-[#617c35] hover:underline">Chat<ChatUnreadBadge /></Link>
-        </div>
-        <header className="mt-7 border-b border-[#dfe3d7] pb-7">
-          <p className="text-sm font-bold uppercase tracking-[.16em] text-[#617c35]">Profil parent</p>
-          <h1 className="mt-2 text-4xl font-black tracking-[-.055em]">Status enrollment</h1>
-          <p className="mt-3 max-w-2xl text-[#52615b]">Muat ulang halaman ini setelah kembali dari provider pembayaran. Status di bawah selalu berasal dari backend, bukan dari redirect provider.</p>
+        <header className="border-b border-[#dfe3d7] pb-7">
+          <p className="text-sm font-bold uppercase tracking-[.16em] text-[#486022]">Profil orang tua</p>
+          <h1 className="mt-2 text-4xl font-black tracking-[-.04em]">Kelas Saya</h1>
+          <p className="mt-3 max-w-2xl text-[#52615b]">Muat ulang halaman ini setelah menyelesaikan pembayaran untuk melihat status terbaru.</p>
         </header>
         {rows.length ? (
           <section className="mt-8 space-y-4" aria-label="Riwayat enrollment">
@@ -87,7 +82,7 @@ export default async function ParentEnrollmentHistoryPage() {
                     </div>
                   ) : payment ? (
                     <div className="mt-5 border-t border-[#edf0e9] pt-4">
-                      <a href={payment.url} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#617c35] px-5 py-3 text-sm font-bold text-white hover:bg-[#54682d]">Lanjutkan pembayaran</a>
+                      <a href={payment.url} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#486022] px-5 py-3 text-sm font-bold text-white hover:bg-[#54682d]">Lanjutkan pembayaran</a>
                       <p className="mt-2 text-sm text-[#65726c]">Selesaikan pembayaran sebelum {payment.expiresLabel}. Jika batas waktu terlewat, buat pembayaran baru dari detail kelas.</p>
                     </div>
                   ) : null}
@@ -97,9 +92,9 @@ export default async function ParentEnrollmentHistoryPage() {
           </section>
         ) : (
           <section className="mt-8 rounded-3xl border border-dashed border-[#c8d0c5] bg-white p-10 text-center">
-            <h2 className="text-2xl font-black">Belum ada enrollment.</h2>
-            <p className="mt-2 text-[#52615b]">Pilih kelas dari katalog untuk memulai enrollment.</p>
-            <Link href="/kelas" className="mt-5 inline-block rounded-xl bg-[#617c35] px-5 py-3 font-bold text-white">Lihat katalog</Link>
+            <h2 className="text-2xl font-black">Belum ada pendaftaran kelas.</h2>
+            <p className="mt-2 text-[#52615b]">Pilih kelas dari katalog untuk mulai mendaftar.</p>
+            <Link href="/kelas" className="mt-5 inline-block rounded-xl bg-[#486022] px-5 py-3 font-bold text-white">Lihat katalog</Link>
           </section>
         )}
       </div>
