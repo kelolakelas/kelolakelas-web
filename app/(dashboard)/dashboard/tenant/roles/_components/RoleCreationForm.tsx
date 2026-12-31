@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { createTenantRole } from '../_actions/roleActions';
 import type { ActionResponse, Permission } from '../_lib/schema';
 import { PermissionSelector } from './PermissionSelector';
@@ -22,9 +22,17 @@ export function RoleCreationForm({
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [selectedPermissionIds, setSelectedPermissionIds] = useState<string[]>([]);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  useEffect(() => {
+    const dismiss = () => setBannerDismissed(true);
+    window.addEventListener('kelolakelas:role-deleted', dismiss);
+    return () => window.removeEventListener('kelolakelas:role-deleted', dismiss);
+  }, []);
 
   const [state, formAction, isPending] = useActionState(
     async (previousState: ActionResponse, formData: FormData) => {
+      setBannerDismissed(false);
       const nextState = await createTenantRole(previousState, formData);
 
       if (nextState.success) {
@@ -54,7 +62,7 @@ export function RoleCreationForm({
   return (
     <form action={formAction} className="space-y-6">
       {/* Banner Feedback Messages */}
-      {state.message && (
+      {state.message && !bannerDismissed && (
         <div
           className={`rounded-2xl border p-4 text-xs font-medium flex items-start gap-3 transition-all ${
             state.success

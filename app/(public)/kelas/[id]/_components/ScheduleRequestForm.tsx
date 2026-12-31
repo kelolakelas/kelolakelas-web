@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { createScheduleRequest } from '../_actions/actions';
 import { PAYMENT_CHANNEL_OPTIONS, type EnrollmentActionState } from '@/lib/enrollment';
@@ -86,8 +86,23 @@ export function ScheduleRequestForm({
         end_time: slot.end_time.slice(0, 5),
       }))
     : [{ day_of_week: '1', start_time: '', end_time: '' }];
+  const [billingCycle, setBillingCycle] = useState<string>(resubmitFrom?.billing_cycle || 'monthly');
+  const [paymentMethod, setPaymentMethod] = useState<string>(resubmitFrom?.payment_method || 'VC');
+  const [note, setNote] = useState(resubmitFrom?.note || '');
   const [drafts, setDrafts] = useState<ScheduleSlotDraft[]>(initialDrafts);
   const [clientError, setClientError] = useState<string | null>(null);
+  const [lastState, setLastState] = useState(state);
+
+  if (state !== lastState) {
+    setLastState(state);
+    if (state.success) {
+      setDrafts([{ day_of_week: '1', start_time: '', end_time: '' }]);
+      setBillingCycle('monthly');
+      setPaymentMethod('VC');
+      setNote('');
+      setClientError(null);
+    }
+  }
 
   const updateDraft = (index: number, patch: Partial<ScheduleSlotDraft>) => {
     setDrafts((current) => current.map((draft, i) => (i === index ? { ...draft, ...patch } : draft)));
@@ -101,15 +116,18 @@ export function ScheduleRequestForm({
 
   return (
     <form
-      action={formAction}
       onSubmit={(event) => {
+        event.preventDefault();
         const error = validateScheduleSlotDrafts(drafts);
         if (error) {
-          event.preventDefault();
           setClientError(error);
           return;
         }
         setClientError(null);
+        const submitted = new FormData(event.currentTarget);
+        startTransition(() => {
+          formAction(submitted);
+        });
       }}
       className="mt-6 space-y-5"
     >
@@ -164,7 +182,8 @@ export function ScheduleRequestForm({
         <select
           id="schedule-request-cycle"
           name="billing_cycle"
-          defaultValue={resubmitFrom?.billing_cycle || 'monthly'}
+          value={billingCycle}
+          onChange={(event) => setBillingCycle(event.target.value)}
           required
           className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3"
         >
@@ -179,7 +198,7 @@ export function ScheduleRequestForm({
 
       <div>
         <label htmlFor="schedule-request-payment" className="text-sm font-bold">Metode pembayaran</label>
-        <select id="schedule-request-payment" name="payment_method" defaultValue={resubmitFrom?.payment_method || 'VC'} required className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3">
+        <select id="schedule-request-payment" name="payment_method" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} required className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3">
           {PAYMENT_CHANNEL_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
           {resubmitFrom?.payment_method && !PAYMENT_CHANNEL_OPTIONS.some((option) => option.value === resubmitFrom.payment_method) && <option value={resubmitFrom.payment_method}>{scheduleRequestPaymentLabel(resubmitFrom.payment_method)}</option>}
         </select>
@@ -274,7 +293,8 @@ export function ScheduleRequestForm({
           name="note"
           rows={3}
           maxLength={2000}
-          defaultValue={resubmitFrom?.note || ''}
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
           placeholder="Contoh: lokasi les, kebutuhan khusus, atau rentang tanggal."
           className="mt-1 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 py-2"
         />

@@ -66,11 +66,17 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
       : 'disconnected'
   );
   const [error, setError] = useState('');
+  const errorRef = useRef(error);
   const errorSerial = useRef(0);
   const reportError = useCallback((message: string) => {
     if (message) errorSerial.current++;
+    errorRef.current = message;
     setError(message);
   }, []);
+  const conversationsRef = useRef(conversations);
+  useEffect(() => {
+    conversationsRef.current = conversations;
+  }, [conversations]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const activeRef = useRef(activeId);
@@ -138,7 +144,12 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
       if (id && items?.data) {
         setMessages(previous => ({ ...previous, [id]: mergeMessages(previous[id] || [], items.data) }));
         setOlder(previous => ({ ...previous, [id]: items.data.length === 100 }));
-        if (markSelectedRead) {
+        const roomUnread =
+          direct?.data?.unread_count ??
+          next?.find(room => room.id === id)?.unread_count ??
+          conversationsRef.current.find(room => room.id === id)?.unread_count ??
+          0;
+        if (markSelectedRead && roomUnread > 0) {
           const read = await markChatRead(id);
           if (!current()) return;
           if (read.error) {
@@ -192,6 +203,7 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
     if (!chatWebSocketUrl(base, 'probe') || typeof WebSocket === 'undefined')
       return;
     let stopped = false;
+    let hasOpenedOnce = false;
     let retry = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let socket: WebSocket | undefined;
@@ -210,14 +222,24 @@ function ScopedChatInbox({ initial, userId, tenant, initialConversationId }: Inb
         socket = new WebSocket(url);
         socket.onopen = () => {
           retry = 0;
-          notifyChatUnreadChanged();
           setConnection('connected');
-          void refresh(activeRef.current);
+          if (hasOpenedOnce || Boolean(errorRef.current)) {
+            notifyChatUnreadChanged();
+            void refresh(activeRef.current);
+          }
+          hasOpenedOnce = true;
         };
         socket.onmessage = (message) => {
           try {
             const event = JSON.parse(message.data) as ChatEvent;
             if (event.type !== 'message.created' && event.type !== 'conversation.read') return;
+            if (
+              event.type === 'conversation.read' &&
+              event.conversation_id === activeRef.current &&
+              (conversationsRef.current.find(room => room.id === activeRef.current)?.unread_count ?? 0) === 0
+            ) {
+              return;
+            }
             // Frames trigger an authoritative REST read. Never reinsert a room
             // or message from a connection whose rights snapshot may be stale.
             notifyChatUnreadChanged();

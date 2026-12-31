@@ -26,7 +26,10 @@ export function DeleteClassButton({
     try {
       const response = await deleteClass(classId);
       setResult(response);
-      if (response.success) dialog.current?.close();
+      if (response.success) {
+        window.dispatchEvent(new Event('kelolakelas:class-deleted'));
+        dialog.current?.close();
+      }
     } catch {
       setResult({
         success: false,

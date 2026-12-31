@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useTransition } from 'react';
 import { scheduleRequestStatusLabel } from '@/lib/schedule-request';
 import { TENANT_SCHEDULE_REQUESTS_PATH } from '../_lib/schema';
 
@@ -9,12 +10,12 @@ const STATUS_OPTIONS = ['pending', 'approved', 'rejected', 'declined', 'cancelle
 /**
  * Status filter for the tenant schedule-request work queue (KEL-110).
  *
- * The form submits with `GET` to the same route, so the active filter lives in
- * the URL and a filtered view is shareable and refreshable. The select is
- * uncontrolled (its `defaultValue` comes from the URL). Unlike the enrollment
- * overview there is no "all statuses" option: the list defaults to the pending
- * work queue and every option is a status the backend accepts, validated on the
- * server by `parseScheduleRequestFilters`.
+ * The form keeps `action` for progressive enhancement and uses `router.push`
+ * inside a transition on submit so disabling the `<select>` never drops its
+ * value from the query string. Unlike the enrollment overview there is no
+ * "all statuses" option: the list defaults to the pending work queue and every
+ * option is a status the backend accepts, validated on the server by
+ * `parseScheduleRequestFilters`.
  */
 export function ScheduleRequestStatusFilter({
   status,
@@ -23,14 +24,28 @@ export function ScheduleRequestStatusFilter({
   status: string;
   disabled?: boolean;
 }) {
-  const [isPending, setIsPending] = useState(false);
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const activeStatus = status || 'pending';
 
   return (
     <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-xs">
       <form
         className="flex flex-col gap-3 sm:flex-row sm:items-end"
         action={TENANT_SCHEDULE_REQUESTS_PATH}
-        onSubmit={() => setIsPending(true)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const formData = new FormData(event.currentTarget);
+          const params = new URLSearchParams();
+          const nextStatus = formData.get('status');
+          if (typeof nextStatus === 'string' && nextStatus !== '') {
+            params.set('status', nextStatus);
+          }
+          const query = params.toString();
+          startTransition(() => {
+            router.push(query ? `${TENANT_SCHEDULE_REQUESTS_PATH}?${query}` : TENANT_SCHEDULE_REQUESTS_PATH);
+          });
+        }}
       >
         <div className="flex-1">
           <label
@@ -40,9 +55,10 @@ export function ScheduleRequestStatusFilter({
             Status permintaan
           </label>
           <select
+            key={activeStatus}
             id="schedule-request-status"
             name="status"
-            defaultValue={status || 'pending'}
+            defaultValue={activeStatus}
             disabled={disabled || isPending}
             className="mt-1.5 min-h-[44px] w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm text-gray-900 dark:text-gray-100 disabled:opacity-60"
           >

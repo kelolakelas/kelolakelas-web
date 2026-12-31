@@ -1,17 +1,16 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useTransition } from 'react';
 import { TENANT_SESSIONS_PATH } from '../_lib/schema';
 
 /**
  * Range and class filter for the tutor session overview (KEL-137).
  *
- * The form submits with `GET` to the same route, so the active filter lives
- * in the URL and a filtered view is shareable and refreshable. The selects
- * are uncontrolled (their `defaultValue` comes from the URL) and the reset
- * button navigates explicitly, because a plain `GET` form cannot clear a
- * parameter by submitting an empty value.
+ * The form keeps `action` for progressive enhancement and uses `router.push`
+ * inside a transition on submit so disabling the `<select>` elements never
+ * drops their values from the query string. The reset button navigates
+ * explicitly to clear the query string.
  *
  * The submitted values are validated on the server by
  * `parseSessionFilters` against the backend's own vocabulary (`today` /
@@ -30,14 +29,31 @@ export function SessionRangeFilter({
   disabled?: boolean;
 }) {
   const router = useRouter();
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const filterKey = `${range}:${classId}`;
 
   return (
     <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-xs">
       <form
         className="flex flex-col gap-3 sm:flex-row sm:items-end"
         action={TENANT_SESSIONS_PATH}
-        onSubmit={() => setIsPending(true)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const formData = new FormData(event.currentTarget);
+          const params = new URLSearchParams();
+          const nextRange = formData.get('range');
+          const nextClassId = formData.get('class_id');
+          if (typeof nextRange === 'string' && nextRange !== '') {
+            params.set('range', nextRange);
+          }
+          if (typeof nextClassId === 'string' && nextClassId !== '') {
+            params.set('class_id', nextClassId);
+          }
+          const query = params.toString();
+          startTransition(() => {
+            router.push(query ? `${TENANT_SESSIONS_PATH}?${query}` : TENANT_SESSIONS_PATH);
+          });
+        }}
       >
         <div className="flex-1">
           <label
@@ -47,6 +63,7 @@ export function SessionRangeFilter({
             Rentang sesi
           </label>
           <select
+            key={`range:${filterKey}`}
             id="session-range"
             name="range"
             defaultValue={range}
@@ -66,6 +83,7 @@ export function SessionRangeFilter({
             Kelas
           </label>
           <select
+            key={`class:${filterKey}`}
             id="session-class"
             name="class_id"
             defaultValue={classId}
@@ -94,8 +112,9 @@ export function SessionRangeFilter({
             <button
               type="button"
               onClick={() => {
-                setIsPending(true);
-                router.push(TENANT_SESSIONS_PATH);
+                startTransition(() => {
+                  router.push(TENANT_SESSIONS_PATH);
+                });
               }}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/60"
             >

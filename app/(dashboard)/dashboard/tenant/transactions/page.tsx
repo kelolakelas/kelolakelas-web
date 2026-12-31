@@ -44,8 +44,8 @@ export default async function TenantTransactionsPage({ searchParams }: Props) {
     membership.state === 'ok' && hasRefundPermission(membership.membership.permissions);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <TransactionsView filters={filters} defaults={defaults} parsed={parsed} result={result} canRefund={canRefund} />
-    </main>
+    </div>
   );
 }

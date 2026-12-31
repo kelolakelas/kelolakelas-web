@@ -13,7 +13,7 @@ function transaction(overrides: Partial<Parameters<typeof resumePayment>[0]> = {
 
 describe('paymentPresentation', () => {
   it.each(['reconciling', 'terminal_failed', 'completed'])('keeps unpaid release jobs separate from activation (%s, KEL-179)', (reconciliation_status) => {
-    for (const [status, label] of [['cancelled', 'Pembayaran gagal'], ['expired', 'Kedaluwarsa'], ['failed', 'Pembayaran gagal']]) {
+    for (const [status, label] of [['cancelled', 'Dibatalkan'], ['expired', 'Kedaluwarsa'], ['failed', 'Pembayaran gagal']]) {
       const view = paymentPresentation({ ...enrollment, status: 'dropped' }, transaction({ status, reconciliation_kind: 'release', reconciliation_status }));
       expect(view.label).toBe(label);
       expect(view.detail).not.toContain('Pembayaran diterima');
@@ -24,7 +24,7 @@ describe('paymentPresentation', () => {
   it.each(['activation', undefined, ''])('preserves paid activation copy for kind %s (KEL-179)', (reconciliation_kind) => {
     expect(paymentPresentation(enrollment, transaction({ status: 'paid', reconciliation_kind, reconciliation_status: 'reconciling' })).label).toContain('aktivasi diproses');
     expect(paymentPresentation(enrollment, transaction({ status: 'paid', reconciliation_kind, reconciliation_status: 'terminal_failed' })).label).toBe('Aktivasi perlu tindak lanjut');
-    expect(paymentPresentation(enrollment, transaction({ status: 'cancelled', reconciliation_kind, reconciliation_status: 'reconciling' })).label).toBe('Pembayaran gagal');
+    expect(paymentPresentation(enrollment, transaction({ status: 'cancelled', reconciliation_kind, reconciliation_status: 'reconciling' })).label).toBe('Dibatalkan');
   });
 
   it('does not invent an activation for an unknown or release job kind (KEL-179)', () => {

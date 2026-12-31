@@ -218,3 +218,33 @@ it('shows class deletion in both layouts only with the explicit class:delete per
   expect(renderTable({ classPermissions: [] })).not.toContain('aria-label="Delete class');
   expect(renderTable()).not.toContain('aria-label="Delete class');
 });
+
+it('hides Create New Class, Publish/Unpublish, and Delete for Teacher permissions while showing them for Creator', () => {
+  const teacherHtml = renderTable({
+    classPermissions: [
+      'schedule:create',
+      'schedule:read',
+      'schedule:update',
+      'schedule:delete',
+      'attendance:read',
+      'report:read',
+    ],
+  });
+  expect(teacherHtml).not.toContain('Create New Class');
+  expect(teacherHtml).not.toContain('>Publish<');
+  expect(teacherHtml).not.toContain('>Unpublish<');
+  expect(teacherHtml).not.toContain('aria-label="Delete class');
+
+  const creatorEmptyHtml = renderTable({
+    categories: [],
+    classes: [],
+    classPermissions: ['class:create', 'class:update', 'class:delete'],
+  });
+  expect(creatorEmptyHtml).toContain('Create New Class');
+
+  const creatorHtml = renderTable({
+    classPermissions: ['class:create', 'class:update', 'class:delete'],
+  });
+  expect(creatorHtml).toContain('>Publish<');
+  expect(creatorHtml.match(/aria-label="Delete class Matematika Dasar"/g)).toHaveLength(2);
+});

@@ -58,7 +58,7 @@ describe('parent enrollment screen cancellation control', () => {
       [{ id: 'tx-1', enrollment_id: PENDING_ID, status: 'cancelled', reconciliation_kind: 'release', reconciliation_status: 'reconciling' }],
     );
     const html = await render();
-    expect(html).toContain('Pembayaran gagal');
+    expect(html).toContain('Dibatalkan');
     expect(html).not.toContain('Pembayaran diterima');
     expect(html).not.toContain('Pembayaran sudah diterima');
     expect(html).not.toContain('Batalkan pendaftaran');

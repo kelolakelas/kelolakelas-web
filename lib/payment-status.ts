@@ -128,7 +128,17 @@ export function paymentPresentation(enrollment: EnrollmentRecord, transaction?: 
   if (isActivation && transaction.reconciliation_status === 'terminal_failed') return { label: 'Aktivasi perlu tindak lanjut', detail: 'Pembayaran diterima, tetapi aktivasi enrollment belum berhasil. Hubungi penyelenggara.', tone: 'danger' };
   if (transaction.status === 'paid' && enrollment.status === 'active') return { label: 'Aktif', detail: 'Pembayaran diterima dan enrollment telah aktif.', tone: 'success' };
   if (transaction.status === 'paid') return { label: 'Pembayaran diterima', detail: 'Pembayaran diterima; status enrollment akan diperbarui oleh backend.', tone: 'warning' };
-  if (transaction.status === 'failed' || transaction.status === 'expired' || transaction.status === 'cancelled') return { label: transaction.status === 'expired' ? 'Kedaluwarsa' : 'Pembayaran gagal', detail: enrollment.status === 'active' ? 'Pembayaran ini tidak berhasil. Enrollment tetap tercatat aktif oleh backend.' : 'Enrollment belum aktif. Buat pembayaran baru hanya bila Anda ingin melanjutkan pendaftaran.', tone: 'danger' };
+  if (transaction.status === 'cancelled') {
+    return {
+      label: 'Dibatalkan',
+      detail:
+        enrollment.status === 'active'
+          ? 'Pembayaran ini dibatalkan. Enrollment tetap tercatat aktif oleh backend.'
+          : 'Pendaftaran atau pembayaran ini telah dibatalkan. Buat pendaftaran baru bila Anda ingin mendaftar kembali.',
+      tone: 'neutral',
+    };
+  }
+  if (transaction.status === 'failed' || transaction.status === 'expired') return { label: transaction.status === 'expired' ? 'Kedaluwarsa' : 'Pembayaran gagal', detail: enrollment.status === 'active' ? 'Pembayaran ini tidak berhasil. Enrollment tetap tercatat aktif oleh backend.' : 'Enrollment belum aktif. Buat pembayaran baru hanya bila Anda ingin melanjutkan pendaftaran.', tone: 'danger' };
   return { label: 'Menunggu pembayaran', detail: 'Belum ada konfirmasi pembayaran dari provider. Status ini berasal dari backend.', tone: 'neutral' };
 }
 

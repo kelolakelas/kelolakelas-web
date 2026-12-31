@@ -162,10 +162,10 @@ async function EnrollmentsContent({ searchParams }: Props) {
 
 export default function TenantEnrollmentsPage({ searchParams }: Props) {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <Suspense fallback={<EnrollmentsSkeleton />}>
         <EnrollmentsContent searchParams={searchParams} />
       </Suspense>
-    </main>
+    </div>
   );
 }

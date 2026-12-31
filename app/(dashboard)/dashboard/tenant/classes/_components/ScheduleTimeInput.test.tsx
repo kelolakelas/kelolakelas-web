@@ -126,4 +126,25 @@ describe('schedule wall-clock entry', () => {
     expect(fireEvent.keyDown(input, { key: 'ArrowLeft' })).toBe(true);
     expect(fireEvent.keyDown(input, { key: 'Backspace' })).toBe(true);
   });
+  it('collapses a typed colon after an auto-inserted colon', () => {
+    const input = setup('');
+    insert(input, '1');
+    insert(input, '4');
+    expect(input.value).toBe('14:');
+    insert(input, ':');
+    expect(input.value).toBe('14:');
+    insert(input, '0');
+    insert(input, '0');
+    expect(input.value).toBe('14:00');
+    expect(input.validity.valid).toBe(true);
+  });
+  it('accepts clearing and retyping a time with a colon', () => {
+    const input = setup('14:00');
+    input.select();
+    insert(input, '', 'deleteContentBackward');
+    expect(input.value).toBe('');
+    for (const ch of '15:00') insert(input, ch);
+    expect(input.value).toBe('15:00');
+    expect(input.validity.valid).toBe(true);
+  });
 });

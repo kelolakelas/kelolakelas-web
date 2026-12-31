@@ -58,6 +58,7 @@ export function EnrollmentPanel({ classId, classType, privateSlotLimit, isParent
   const stored = useSyncExternalStore(subscribeCheckoutAttempts, useCallback(() => readCheckoutAttempt(storageKey), [storageKey]), () => null);
   const restoredAttempt = parseCheckoutAttempt(stored);
   const [storageWarning, setStorageWarning] = useState(false);
+  const [savedInCurrentSession, setSavedInCurrentSession] = useState(false);
   const [voucherCode, setVoucherCode] = useState('');
   const [studentOptions, setStudentOptions] = useState(students);
   const [selectedStudentId, setSelectedStudentId] = useState('');
@@ -232,7 +233,10 @@ export function EnrollmentPanel({ classId, classType, privateSlotLimit, isParent
       <form onSubmit={(event) => {
         event.preventDefault();
         const submitted = new FormData(event.currentTarget);
-        if (storageKey) setStorageWarning(!saveCheckoutAttempt(storageKey, submitted));
+        if (storageKey) {
+          setSavedInCurrentSession(true);
+          setStorageWarning(!saveCheckoutAttempt(storageKey, submitted));
+        }
         startTransition(() => {
           formAction(submitted);
         });
@@ -276,7 +280,7 @@ export function EnrollmentPanel({ classId, classType, privateSlotLimit, isParent
         <SubmitButton pending={checkoutPending} disabled={!availableSchedules.length && !recoveringAttempt} />
       </form>
       {storageWarning && <p role="alert" className="mt-3 text-sm text-[#8e2119]">Browser tidak dapat menyimpan percobaan pembayaran. Jangan muat ulang atau tutup tab sebelum hasil terkonfirmasi; coba lagi dari form yang sama.</p>}
-      {restoredAttempt && <p className="mt-3 text-sm text-[#52615b]">Percobaan pembayaran sebelumnya dipulihkan di tab ini. Kirim ulang pilihan yang sama untuk mengambil pembayaran yang sudah tersimpan.</p>}
+      {restoredAttempt && !state.success && !checkoutPending && !savedInCurrentSession && <p className="mt-3 text-sm text-[#52615b]">Percobaan pembayaran sebelumnya dipulihkan di tab ini. Kirim ulang pilihan yang sama untuk mengambil pembayaran yang sudah tersimpan.</p>}
       {studentDialog}
       {state.success && state.payment && <div className="mt-6"><PaymentInstructionsPanel
         instructions={state.payment.instructions}
