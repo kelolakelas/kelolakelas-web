@@ -356,6 +356,11 @@ export function ClassCreationWizard({
   const [isOpen, setIsOpen] = useState(false);
   const [saved, setSaved] = useState('');
   const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const clearBanner = () => setSaved('');
+    window.addEventListener('kelolakelas:class-deleted', clearBanner);
+    return () => window.removeEventListener('kelolakelas:class-deleted', clearBanner);
+  }, []);
   const close = () => {
     setIsOpen(false);
     trigger.current?.focus();

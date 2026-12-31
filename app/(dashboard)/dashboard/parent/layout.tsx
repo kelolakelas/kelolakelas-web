@@ -1,4 +1,5 @@
 import { ChatUnreadProvider } from '@/components/chat/ChatUnreadProvider';
+import { LogoutButton } from '@/app/(auth)/logout/_components/LogoutButton';
 import { readChatUnreadScope } from '@/lib/chat-unread-scope';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -19,7 +20,10 @@ export default async function ParentLayout({ children }: { children: ReactNode }
             <Link href="/kelas" className="text-lg font-black tracking-tight text-[#17231f]">
               KelolaKelas <span className="font-bold text-[#617c35]">Parent</span>
             </Link>
-            <ParentNavLinks />
+            <div className="flex flex-wrap items-center gap-3">
+              <ParentNavLinks />
+              <LogoutButton className="min-h-11 rounded-xl border border-[#dfe3d7] bg-white px-4 text-sm font-bold text-[#617c35] hover:bg-[#eef4e8]" />
+            </div>
           </div>
         </div>
       </div>

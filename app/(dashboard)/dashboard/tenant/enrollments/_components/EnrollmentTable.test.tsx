@@ -30,7 +30,7 @@ describe('EnrollmentTable', () => {
       enrollment: { id: ENROLLMENT_ID, status: 'dropped' },
       transaction: { id: 'tx-1', enrollment_id: ENROLLMENT_ID, status: 'cancelled', reconciliation_kind: 'release', reconciliation_status: 'reconciling' },
     }]);
-    expect(html.match(/Pembayaran gagal/g)).toHaveLength(2);
+    expect(html.match(/Dibatalkan/g)).toHaveLength(4);
     expect(html).not.toContain('Pembayaran diterima');
     expect(html).not.toContain('Pembayaran sudah diterima');
   });

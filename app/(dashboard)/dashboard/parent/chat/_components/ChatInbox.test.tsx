@@ -287,6 +287,10 @@ describe('system notifications (KEL-157)', () => {
       client_message_id: 'system-key-1',
       created_at: '2026-09-29T02:20:40+07:00',
     };
+    vi.mocked(getChatConversation).mockResolvedValue({
+      data: notification,
+      error: null,
+    });
     vi.mocked(listChatMessages).mockResolvedValue({
       data: [systemMessage],
       error: null,
@@ -406,5 +410,47 @@ describe('inbox loading, empty state and pagination (KEL-202)', () => {
     expect(
       screen.queryByRole('button', { name: 'Muat pesan lama' })
     ).toBeNull();
+  });
+
+  it('skips redundant read mutations and duplicate fetches on initial open and own read echo', async () => {
+    const originalUrl = process.env.NEXT_PUBLIC_CHAT_WS_URL;
+    const originalWebSocket = globalThis.WebSocket;
+    let instance: { onopen?: () => void; onmessage?: (event: { data: string }) => void } | undefined;
+    class TestSocket {
+      onopen: (() => void) | null = null;
+      onmessage: ((event: { data: string }) => void) | null = null;
+      onclose: (() => void) | null = null;
+      close() {}
+      constructor() {
+        instance = this as unknown as typeof instance;
+      }
+    }
+    process.env.NEXT_PUBLIC_CHAT_WS_URL = 'ws://localhost:8000';
+    vi.stubGlobal('WebSocket', TestSocket);
+    vi.mocked(issueChatTicket).mockResolvedValue({
+      data: { ticket: 'ticket', expires_at: '' },
+      error: null,
+    });
+    try {
+      render(<ChatInbox initial={[room]} userId="me" tenant={false} />);
+      await waitFor(() => expect(instance).toBeDefined());
+      await waitFor(() => expect(listChatMessages).toHaveBeenCalledTimes(1));
+      const listCallsAfterMount = vi.mocked(listChatConversations).mock.calls.length;
+      const messageCallsAfterMount = vi.mocked(listChatMessages).mock.calls.length;
+
+      instance?.onopen?.();
+      instance?.onmessage?.({
+        data: JSON.stringify({ type: 'conversation.read', conversation_id: room.id, user_id: 'me' }),
+      });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(markChatRead).not.toHaveBeenCalled();
+      expect(listChatConversations).toHaveBeenCalledTimes(listCallsAfterMount);
+      expect(listChatMessages).toHaveBeenCalledTimes(messageCallsAfterMount);
+    } finally {
+      cleanup();
+      vi.stubGlobal('WebSocket', originalWebSocket);
+      if (originalUrl === undefined) delete process.env.NEXT_PUBLIC_CHAT_WS_URL;
+      else process.env.NEXT_PUBLIC_CHAT_WS_URL = originalUrl;
+    }
   });
 });

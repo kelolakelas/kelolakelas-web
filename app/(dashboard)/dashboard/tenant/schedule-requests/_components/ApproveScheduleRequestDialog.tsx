@@ -55,7 +55,7 @@ function SlotSelection({ slots, selected, setSelected, limit, locked }: {
           {scheduleSlotLabel(slot)}
         </label>
       ))}
-      <p role="status" className="text-sm">{selected.length} slot dipilih{limit != null ? ` dari maksimum ${limit}` : ' (legacy tanpa batas)'}. Harga kelas tetap.</p>
+      <p role="status" className="text-sm">{selected.length} slot dipilih{limit != null ? ` dari maksimum ${limit}` : ' (tanpa batas maksimum)'}. Harga kelas tetap.</p>
       {selected.length > 0 && <p className="text-sm font-medium">Akan disetujui: {selected.map(index => scheduleSlotLabel(slots[index])).join('; ')}</p>}
       {locked && <p className="text-sm">Keputusan sudah tersimpan; pemulihan memakai jadwal yang sama.</p>}
     </fieldset>

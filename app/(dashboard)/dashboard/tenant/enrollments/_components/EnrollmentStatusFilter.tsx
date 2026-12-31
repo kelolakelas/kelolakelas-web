@@ -1,17 +1,16 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useTransition } from 'react';
 import { ENROLLMENT_STATUS_OPTIONS, TENANT_ENROLLMENTS_PATH } from '../_lib/schema';
 
 /**
  * Status filter for the tenant enrollment overview (KEL-33).
  *
- * The form submits with `GET` to the same route, so the active filter lives in
- * the URL and a filtered view is shareable and refreshable. The select is
- * uncontrolled (its `defaultValue` comes from the URL) and the reset button
- * navigates explicitly, because a plain `GET` form cannot clear a parameter by
- * submitting an empty value.
+ * The form keeps `action` for progressive enhancement and uses `router.push`
+ * inside a transition on submit so disabling the `<select>` never drops its
+ * value from the query string. The reset button navigates explicitly to clear
+ * the query string.
  *
  * The submitted value is validated on the server by `parseEnrollmentFilters`
  * against the academic service's own vocabulary, so this control only has to
@@ -25,14 +24,26 @@ export function EnrollmentStatusFilter({
   disabled?: boolean;
 }) {
   const router = useRouter();
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   return (
     <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 shadow-xs">
       <form
         className="flex flex-col gap-3 sm:flex-row sm:items-end"
         action={TENANT_ENROLLMENTS_PATH}
-        onSubmit={() => setIsPending(true)}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const formData = new FormData(event.currentTarget);
+          const params = new URLSearchParams();
+          const nextStatus = formData.get('status');
+          if (typeof nextStatus === 'string' && nextStatus !== '') {
+            params.set('status', nextStatus);
+          }
+          const query = params.toString();
+          startTransition(() => {
+            router.push(query ? `${TENANT_ENROLLMENTS_PATH}?${query}` : TENANT_ENROLLMENTS_PATH);
+          });
+        }}
       >
         <div className="flex-1">
           <label
@@ -42,6 +53,7 @@ export function EnrollmentStatusFilter({
             Status enrollment
           </label>
           <select
+            key={status}
             id="enrollment-status"
             name="status"
             defaultValue={status}
@@ -70,8 +82,9 @@ export function EnrollmentStatusFilter({
             <button
               type="button"
               onClick={() => {
-                setIsPending(true);
-                router.push(TENANT_ENROLLMENTS_PATH);
+                startTransition(() => {
+                  router.push(TENANT_ENROLLMENTS_PATH);
+                });
               }}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/60"
             >

@@ -94,6 +94,8 @@ export function ClassListTable({
 }: ClassListTableProps) {
   const [activeTab, setActiveTab] = useState<'classes' | 'categories' | 'schedules'>('classes');
   const [searchQuery, setSearchQuery] = useState('');
+  const canCreateClass = !classPermissions || classPermissions.includes('class:create');
+  const canUpdateClass = !classPermissions || classPermissions.includes('class:update');
 
   // Filter classes based on search query
   const filteredClasses = classes.filter((cls) => {
@@ -124,9 +126,11 @@ export function ClassListTable({
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 max-w-md">
           Get started by adding your academic categories, creating your first class, and setting up weekly schedules.
         </p>
-        <div className="mt-6">
-          <ClassCreationWizard existingCategories={categories} />
-        </div>
+        {canCreateClass && (
+          <div className="mt-6">
+            <ClassCreationWizard existingCategories={categories} />
+          </div>
+        )}
       </div>
     );
   }
@@ -246,7 +250,7 @@ export function ClassListTable({
                 )}
 
                 <div className="pt-2 border-t border-gray-100 dark:border-gray-800">
-                  <ClassPublicationButton classId={cls.id} record={cls} />
+                  {canUpdateClass && <ClassPublicationButton classId={cls.id} record={cls} />}
                   <div className="mt-2 flex flex-wrap gap-2">
                     {(!classPermissions || classPermissions.some(permission=>['class:update','schedule:create','schedule:update','schedule:delete'].includes(permission))) && <ClassEditModal classRecord={cls} categories={categories} schedules={schedules} permissions={classPermissions} />}
                     {classPermissions?.includes('class:delete') && <DeleteClassButton classId={cls.id} className={cls.name} />}
@@ -324,7 +328,7 @@ export function ClassListTable({
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <ClassPublicationButton classId={cls.id} record={cls} />
+                        {canUpdateClass && <ClassPublicationButton classId={cls.id} record={cls} />}
                         {(!classPermissions || classPermissions.some(permission=>['class:update','schedule:create','schedule:update','schedule:delete'].includes(permission))) && <ClassEditModal classRecord={cls} categories={categories} schedules={schedules} permissions={classPermissions} />}
                         {classPermissions?.includes('class:delete') && <DeleteClassButton classId={cls.id} className={cls.name} />}
                           </div>

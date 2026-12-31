@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { ChatUnreadBadge } from '@/components/chat/ChatUnreadBadge';
 import { useState } from 'react';
-import { LogoutButton } from '@/app/(auth)/logout/_components/LogoutButton';
 import { DeleteStudentButton } from './DeleteStudentButton';
 import { StudentForm } from './StudentForm';
 import { studentLastName, type Student, type StudentListData } from '@/lib/students';
@@ -46,7 +45,6 @@ export function StudentsManager({ data }: { data: StudentListData }) {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => setForm('create')} className="min-h-11 rounded-xl bg-[#17231f] px-5 font-bold text-white hover:bg-[#31463d]">+ Tambah student</button>
-          <LogoutButton className="min-h-11 rounded-xl border border-[#dfe3d7] bg-white px-5 text-sm font-bold text-[#617c35] hover:bg-[#eef4e8]" />
         </div>
       </header>
 

@@ -27,12 +27,20 @@ export function ScheduleTimeInput({
   ...props
 }: Props) {
   const input = useRef<HTMLInputElement>(null);
-  const advance = useRef(false);
+  const advance = useRef<'none' | 'minutes' | 'after-colon'>('none');
   useLayoutEffect(() => {
-    if (advance.current && input.current === document.activeElement) {
-      selectTimeSegment(input.current, 3, 5);
+    if (advance.current !== 'none' && input.current === document.activeElement) {
+      if (advance.current === 'after-colon') {
+        selectTimeSegment(input.current, 3, 3);
+      } else if (/^(?:[01]\d|2[0-3]):\d{2}/.test(value)) {
+        selectTimeSegment(input.current, 3, 5);
+      } else if (/^(?:[01]\d|2[0-3]):$/.test(value)) {
+        selectTimeSegment(input.current, 3, 3);
+      } else {
+        selectTimeSegment(input.current, 3, 5);
+      }
     }
-    advance.current = false;
+    advance.current = 'none';
   }, [value]);
 
   return (
@@ -57,6 +65,12 @@ export function ScheduleTimeInput({
       onChange={(event) => {
         let next = event.currentTarget.value;
         const native = event.nativeEvent as InputEvent;
+        if (native.inputType === 'insertText' && native.data === ':' && /^(?:[01]\d|2[0-3])::+/.test(next)) {
+          next = next.replace(/^([01]\d|2[0-3])::+/, '$1:');
+          advance.current = /^(?:[01]\d|2[0-3]):\d{2}/.test(next) ? 'minutes' : 'after-colon';
+          onValueChange(next);
+          return;
+        }
         if (
           native.inputType === 'insertText' &&
           /^(?:[01]\d|2[0-3])$/.test(next)
@@ -66,7 +80,9 @@ export function ScheduleTimeInput({
           native.inputType === 'insertText' &&
           /^\d$/.test(native.data ?? '') &&
           event.currentTarget.selectionStart === 2 &&
-          /^(?:[01]\d|2[0-3]):/.test(next);
+          /^(?:[01]\d|2[0-3]):/.test(next)
+            ? 'minutes'
+            : 'none';
         onValueChange(next);
       }}
       onBlur={(event) => {

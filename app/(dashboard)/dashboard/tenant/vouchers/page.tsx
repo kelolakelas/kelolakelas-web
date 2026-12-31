@@ -1,8 +1,17 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { VoucherForm } from './_components/VoucherForm';
 import { VoucherList } from './_components/VoucherList';
 import { parseVoucherPage, TENANT_VOUCHERS_PATH } from './_lib/schema';
 import { getTenantVouchers } from './_queries/queries';
+
+export const metadata: Metadata = {
+  title: 'Voucher - Tenant Dashboard',
+  description: 'Kelola kode voucher diskon tenant untuk checkout kelas grup.',
+  alternates: {
+    canonical: '/dashboard/tenant/vouchers',
+  },
+};
 
 interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -12,7 +21,7 @@ export default async function TenantVouchersPage({ searchParams }: PageProps) {
   const page = parseVoucherPage(await searchParams);
   const result = await getTenantVouchers(page);
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-6">
+    <div className="mx-auto max-w-5xl space-y-6 p-6">
       <header>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Vouchers</h1>
         <p className="text-sm text-gray-600 dark:text-gray-400">Create, edit, and deactivate tenant vouchers. Parents can apply eligible vouchers at initial group-class checkout. Discounts do not apply to renewals or private classes.</p>
@@ -39,6 +48,6 @@ export default async function TenantVouchersPage({ searchParams }: PageProps) {
           </section>
         </>
       )}
-    </main>
+    </div>
   );
 }

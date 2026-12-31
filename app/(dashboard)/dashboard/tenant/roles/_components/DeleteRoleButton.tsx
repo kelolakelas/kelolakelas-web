@@ -42,8 +42,11 @@ export function DeleteRoleButton({ role }: { role: Pick<Role, 'id' | 'name'> }) 
   const descriptionId = `delete-role-description-${role.id}`;
 
   useEffect(() => {
-    if (state.success && dialogRef.current?.open) {
-      dialogRef.current.close();
+    if (state.success) {
+      window.dispatchEvent(new Event('kelolakelas:role-deleted'));
+      if (dialogRef.current?.open) {
+        dialogRef.current.close();
+      }
     }
   }, [state]);
 

@@ -23,6 +23,7 @@ async function ClassesContent() {
   const nav = await readTenantNav();
   const { canUpdate, canDelete } = categoryWritePermissions(nav);
   const permissions = nav.state === 'ok' ? nav.membership?.permissions ?? [] : [];
+  const canCreateClass = nav.state === 'ok' && permissions.includes('class:create');
   const [categories, classes, schedules] = await Promise.all([
     getCategories(),
     getClasses(),
@@ -43,7 +44,7 @@ async function ClassesContent() {
         </div>
 
         {/* Wizard Trigger Button */}
-        <ClassCreationWizard existingCategories={categories} />
+        {canCreateClass && <ClassCreationWizard existingCategories={categories} />}
       </div>
 
       {/* Main Responsive Data Display */}
@@ -61,10 +62,10 @@ async function ClassesContent() {
 
 export default function TenantClassesPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <Suspense fallback={<ClassSkeleton />}>
         <ClassesContent />
       </Suspense>
-    </main>
+    </div>
   );
 }
