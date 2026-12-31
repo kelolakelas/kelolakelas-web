@@ -67,13 +67,15 @@ describe('shared reconciliation', () => {
     expect(await screen.findByLabelText('4 pesan belum dibaca')).toBeTruthy();
   });
 
-  it('reconciles outside inbox every ten seconds without incrementing local counters', async () => {
+  it('reconciles outside inbox every thirty seconds without incrementing local counters', async () => {
     vi.useFakeTimers();
     vi.mocked(readChatUnreadCount).mockResolvedValueOnce({ count: 1 }).mockResolvedValue({ count: 2 });
     render(view('a'));
     await act(async () => {});
     expect(screen.getByText('1')).toBeTruthy();
-    await act(async () => vi.advanceTimersByTimeAsync(10000));
+    await act(async () => vi.advanceTimersByTimeAsync(29999));
+    expect(screen.getByText('1')).toBeTruthy();
+    await act(async () => vi.advanceTimersByTimeAsync(1));
     expect(screen.getByText('2')).toBeTruthy();
   });
 });

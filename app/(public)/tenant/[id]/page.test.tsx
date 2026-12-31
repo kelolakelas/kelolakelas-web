@@ -21,11 +21,14 @@ describe('public tenant profile', () => {
     const html = renderToStaticMarkup(await Page(props));
     expect(html).toContain('School'); expect(html).toContain('Street'); expect(html).toContain('Math');
     expect(html).toContain('/tenant/tenant-1?page=3');
-    expect(getCatalog).toHaveBeenCalledWith({ tenant_id: 'tenant-1', page: '2' });
+    expect(getCatalog).toHaveBeenCalledWith(
+      { tenant_id: 'tenant-1', page: '2' },
+      { revalidateSeconds: 60, forwardClientIp: false },
+    );
   });
-  it('uses actual notFound for inactive or missing tenants and does not fetch classes', async () => {
+  it('uses actual notFound for inactive or missing tenants', async () => {
     getPublicTenant.mockResolvedValue({ error: 'not_found' });
-    await expect(Page(props)).rejects.toThrow('NEXT_NOT_FOUND'); expect(getCatalog).not.toHaveBeenCalled();
+    await expect(Page(props)).rejects.toThrow('NEXT_NOT_FOUND');
   });
   it('shows empty and missing-location states', async () => {
     getPublicTenant.mockResolvedValue({ data: { id: 'tenant-1', name: 'School' } });
@@ -35,7 +38,6 @@ describe('public tenant profile', () => {
   it('keeps upstream failure distinct from not-found', async () => {
     getPublicTenant.mockResolvedValue({ error: 'api' });
     expect(renderToStaticMarkup(await Page(props))).toContain('Profil belum dapat dimuat');
-    expect(getCatalog).not.toHaveBeenCalled();
   });
   it('shows catalog failure or invalid page without hiding profile', async () => {
     for (const error of ['api', 'invalid_filter']) {

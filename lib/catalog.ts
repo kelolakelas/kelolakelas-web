@@ -95,8 +95,8 @@ export async function getCatalog(input: Record<string, string | string[] | undef
   return query.error ? { error: 'invalid_filter' } : request<CatalogList>(`/api/v1/catalog/classes?${query.params}`, options);
 }
 
-export async function getCatalogClass(id: string): Promise<CatalogResult<CatalogItem>> {
-  return request<CatalogItem>(`/api/v1/catalog/classes/${encodeURIComponent(id)}`);
+export async function getCatalogClass(id: string, options: CatalogOptions = {}): Promise<CatalogResult<CatalogItem>> {
+  return request<CatalogItem>(`/api/v1/catalog/classes/${encodeURIComponent(id)}`, options);
 }
 
 export function formatPrice(price: number) {

@@ -25,8 +25,12 @@ export default async function TenantProfile({ params, searchParams }: Props) {
   const token = cookieStore.get(process.env.AUTH_COOKIE_NAME || 'auth_token')?.value;
   const session = getSessionIdentityFromToken(token);
   const headerSession = session ? { isParent: Boolean(session.isParent) } : null;
+  const { page } = await searchParams;
 
-  const profile = await getPublicTenant(id);
+  const [profile, classes] = await Promise.all([
+    getPublicTenant(id),
+    getCatalog({ tenant_id: id, page }, { revalidateSeconds: 60, forwardClientIp: false }),
+  ]);
   if (profile.error === 'not_found') notFound();
   if (!profile.data) {
     return (
@@ -55,8 +59,6 @@ export default async function TenantProfile({ params, searchParams }: Props) {
     );
   }
 
-  const { page } = await searchParams;
-  const classes = await getCatalog({ tenant_id: id, page });
   const tenant = profile.data;
   const pagination = classes.data?.pagination;
   const retryHref = `/tenant/${encodeURIComponent(id)}${typeof page === 'string' ? `?page=${encodeURIComponent(page)}` : ''}`;

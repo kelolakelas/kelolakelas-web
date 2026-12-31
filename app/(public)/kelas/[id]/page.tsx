@@ -29,7 +29,17 @@ export default async function ClassDetail({ params, searchParams }: { params: Pr
   const token = (await cookies()).get(process.env.AUTH_COOKIE_NAME || 'auth_token')?.value;
   const session = getSessionIdentityFromToken(token);
   const headerSession = session ? { isParent: Boolean(session.isParent) } : null;
-  const result = await getCatalogClass(id);
+  const query = searchParams ? await searchParams : {};
+  const rawReviewPage = typeof query.ulasan_page === 'string' ? query.ulasan_page : '1';
+  const reviewPage = /^\d+$/.test(rawReviewPage) && Number(rawReviewPage) >= 1 ? Number(rawReviewPage) : 1;
+
+  const [result, reviewResult, parentData] = await Promise.all([
+    getCatalogClass(id, { revalidateSeconds: 60, forwardClientIp: false }),
+    getClassReviews(id, reviewPage),
+    session?.isParent
+      ? Promise.all([getStudents(), getScheduleRequests(), getEnrollmentHistory()])
+      : Promise.resolve(null),
+  ]);
 
   if (result.error === 'not_found') {
     return (
@@ -85,20 +95,15 @@ export default async function ClassDetail({ params, searchParams }: { params: Pr
   const typeLabel = item.type === 'group' ? 'Grup' : item.type === 'private' ? 'Privat' : item.type;
   const scheduleChoices = scheduleOptions(item.schedules);
   const description = descriptionText(item.description);
-  const query = searchParams ? await searchParams : {};
-  const rawReviewPage = typeof query.ulasan_page === 'string' ? query.ulasan_page : '1';
-  const reviewPage = /^\d+$/.test(rawReviewPage) && Number(rawReviewPage) >= 1 ? Number(rawReviewPage) : 1;
-  const reviewResult = await getClassReviews(id, reviewPage);
 
   let students: Student[] = [];
   let studentError: string | undefined;
   let scheduleRequests: ScheduleRequest[] = [];
   let enrollments: EnrollmentLinkCandidate[] = [];
-  if (session?.isParent) {
-    const studentResult = await getStudents();
+  if (parentData) {
+    const [studentResult, requestResult, historyResult] = parentData;
     if (studentResult.error) studentError = studentResult.message;
     else students = studentResult.data.items;
-    const [requestResult, historyResult] = await Promise.all([getScheduleRequests(), getEnrollmentHistory()]);
     if (requestResult.error === null) scheduleRequests = requestResult.data.requests.filter((request) => request.class_id === id);
     if (historyResult.error === null) enrollments = historyResult.data.enrollments as unknown as EnrollmentLinkCandidate[];
   }

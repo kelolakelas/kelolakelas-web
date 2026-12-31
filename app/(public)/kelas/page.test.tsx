@@ -19,7 +19,10 @@ describe('public catalog page', () => {
 
     await CatalogPage({ searchParams: Promise.resolve({ page_size: '101' }) });
 
-    expect(getCatalog).toHaveBeenCalledWith({ page_size: '101' }, { pageSize: 12 });
+    expect(getCatalog).toHaveBeenCalledWith(
+      { page_size: '101' },
+      { pageSize: 12, revalidateSeconds: 60, forwardClientIp: false },
+    );
   });
 
   it('labels every catalog filter control', async () => {

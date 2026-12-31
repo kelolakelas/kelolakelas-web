@@ -13,7 +13,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function CatalogPage({ searchParams }: Props) {
   const params = await searchParams;
-  const result = await getCatalog(params, { pageSize: 12 });
+  const result = await getCatalog(params, { pageSize: 12, revalidateSeconds: 60, forwardClientIp: false });
   // The catalog is public, but it is also where a parent lands after signing in, so
   // a signed-in user needs clear dashboard links and a way out of the session.
   const token = (await cookies()).get(process.env.AUTH_COOKIE_NAME || 'auth_token')?.value;

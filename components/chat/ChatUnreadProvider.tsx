@@ -1,7 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { useContext, createContext, useEffect, useState, type ReactNode } from 'react';
 import { readChatUnreadCount } from '@/lib/chat-unread-actions';
 import { openChatUnreadChannel, CHAT_UNREAD_REFRESH } from '@/lib/chat-unread-events';
 
@@ -21,7 +20,6 @@ export function ChatUnreadProvider({ scope, enabled = true, children }: {
 }
 
 function ScopedUnread({ scope, children }: { scope: string | null; children: ReactNode }) {
-  const pathname = usePathname();
   const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
     if (!scope) return;
@@ -50,7 +48,7 @@ function ScopedUnread({ scope, children }: { scope: string | null; children: Rea
     window.addEventListener('online', reconcile);
     window.addEventListener(CHAT_UNREAD_REFRESH, reconcile);
     document.addEventListener('visibilitychange', reconcile);
-    const timer = setInterval(reconcile, 10000);
+    const timer = setInterval(reconcile, 30000);
     reconcile();
     return () => {
       stopped = true;
@@ -61,6 +59,6 @@ function ScopedUnread({ scope, children }: { scope: string | null; children: Rea
       window.removeEventListener(CHAT_UNREAD_REFRESH, reconcile);
       document.removeEventListener('visibilitychange', reconcile);
     };
-  }, [scope, pathname]);
+  }, [scope]);
   return <UnreadContext value={count}>{children}</UnreadContext>;
 }
