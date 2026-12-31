@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { appSecurityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   async headers() {
     return [
       {
