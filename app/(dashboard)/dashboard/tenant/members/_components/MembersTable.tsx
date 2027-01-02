@@ -1,7 +1,8 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useId, useState } from 'react';
 import { Users, X } from 'lucide-react';
+import { ModalDialog } from '@/components/ModalDialog';
 import { updateMemberRole, type ActionResponse } from '../_actions/actions';
 import type { Member, Role } from '../_schemas/schema';
 import { RemoveMemberButton } from './RemoveMemberButton';
@@ -61,6 +62,7 @@ function statusLabel(status: string): string {
 
 export function MembersTable({ members, roles, currentUserId = null }: MembersTableProps) {
   const [editingMember, setEditingMember] = useState<Member | null>(null);
+  const editTitleId = useId();
   const [removalMessage, setRemovalMessage] = useState('');
   const [updateState, updateFormAction, isPending] = useActionState(
     updateMemberRole,
@@ -241,14 +243,15 @@ export function MembersTable({ members, roles, currentUserId = null }: MembersTa
 
       {/* Edit Role Modal */}
       {editingMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+        <ModalDialog labelledBy={editTitleId} onClose={() => setEditingMember(null)} className="p-4">
           <div className="w-full max-w-md space-y-4 rounded-2xl border border-[#dfe3d7] bg-white p-6 text-[#17231f] shadow-xl dark:border-[#24342d] dark:bg-[#16221e] dark:text-[#f2f5f1]">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-lg font-bold">
+              <h3 id={editTitleId} className="text-lg font-bold">
                 Ubah Peran · {editingMember.first_name} {editingMember.last_name}
               </h3>
               <button
                 type="button"
+                autoFocus
                 onClick={() => setEditingMember(null)}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#4c5b47] hover:bg-[#f4f6ef] dark:text-[#b4c4bc] dark:hover:bg-[#1c2b25]"
                 aria-label="Tutup modal"
@@ -313,7 +316,7 @@ export function MembersTable({ members, roles, currentUserId = null }: MembersTa
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
     </div>
   );

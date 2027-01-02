@@ -38,7 +38,7 @@ export function ModalDialog({ children, labelledBy, label, onClose, className = 
       aria-labelledby={labelledBy}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (dismissOnBackdrop && event.target === event.currentTarget) onClose(); }}
-      className={`fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent text-inherit open:flex ${layout === 'drawer' ? 'p-0' : ''} ${className}`}
+      className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-transparent text-inherit open:flex ${layout === 'drawer' ? 'p-0' : ''} ${className}`}
     >
       {children}
     </dialog>, document.body,

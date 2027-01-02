@@ -34,7 +34,7 @@ export default async function TenantProfile({ params, searchParams }: Props) {
   if (profile.error === 'not_found') notFound();
   if (!profile.data) {
     return (
-      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f]">
+      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
         <PublicHeader session={headerSession} />
         <main className="mx-auto max-w-3xl px-5 py-14">
           <section role="alert" className="rounded-[2rem] border border-[#f2c6c3] bg-white p-8 text-center shadow-sm sm:p-12">

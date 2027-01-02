@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { DevelopmentNotice } from "./_components/DevelopmentNotice";
 import { FeaturesSection } from "./_components/FeaturesSection";
 import { HeroSection } from "./_components/HeroSection";
@@ -50,10 +51,10 @@ const SOFTWARE_SCHEMA = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#f8f7f3] text-[#17231f]">
+    <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5 lg:px-10">
         <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f]">
-          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-xl bg-[#d9f25b] text-sm font-black text-[#17231f] sm:size-9">K</span>
+          <BrandLogo className="size-8 sm:size-9" />
           <span className="text-base font-bold tracking-[-0.03em] sm:text-lg">KelolaKelas</span>
         </Link>
         <nav className="flex shrink-0 items-center gap-1 text-xs font-semibold sm:gap-2 sm:text-sm" aria-label="Navigasi utama">

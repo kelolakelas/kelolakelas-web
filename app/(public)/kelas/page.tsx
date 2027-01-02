@@ -43,7 +43,7 @@ export default async function CatalogPage({ searchParams }: Props) {
   const fieldClass = 'min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-sm text-[#17231f] placeholder:text-[#65726c] transition-colors hover:border-[#9aa896] focus:border-[#486022] focus:outline-none focus:ring-2 focus:ring-[#486022]/25';
 
   return (
-    <div className="min-h-screen bg-[#f8f7f3] text-[#17231f]">
+    <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
       <PublicHeader session={session ? { isParent: Boolean(session.isParent) } : null} />
 
       <main className="mx-auto max-w-7xl px-5 pb-16 pt-4 sm:px-8 lg:px-10">

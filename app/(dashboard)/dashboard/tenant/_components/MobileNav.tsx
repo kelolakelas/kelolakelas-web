@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { usePendingScheduleRequestCount } from '@/components/PendingScheduleRequestProvider';
 import { NavigationBadge } from '@/components/chat/NavigationBadge';
 import { useChatUnreadCount } from '@/components/chat/ChatUnreadProvider';
@@ -57,12 +58,7 @@ function MobileNavContent({
     <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-[#dfe3d7] bg-white px-4 dark:border-[#24342d] dark:bg-[#141f1b] md:hidden">
       {/* Brand Logo & Name */}
       <Link href="/dashboard/tenant" className="flex min-h-[44px] items-center gap-2.5">
-        <div
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#d9f25b] text-[#17231f] font-black text-base"
-        >
-          K
-        </div>
+        <BrandLogo className="h-9 w-9 dark:rounded-xl dark:bg-[#f8f7f3]/95 dark:p-0.5" />
         <div className="flex flex-col">
           <span className="text-sm font-bold tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1]">
             KelolaKelas

@@ -155,7 +155,7 @@ function SecretCard({
           if (state.status === 201) setReason('');
           triggerRef.current?.focus();
         }}
-        className="w-full max-w-lg rounded border bg-white p-6 shadow-lg"
+        className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-black/50 [color-scheme:light]"
       >
         <h3 id={`sec-title-${def.key}`} className="text-base font-semibold">
           Rotasi <span className="font-mono">{def.key}</span> ({environment})
@@ -192,7 +192,7 @@ function SecretCard({
               value={secretValue}
               onChange={(e) => setSecretValue(e.target.value)}
               required
-              className="mt-1 w-full rounded border p-2 font-mono text-sm"
+              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             />
           </div>
 
@@ -208,7 +208,7 @@ function SecretCard({
               required
               maxLength={500}
               rows={2}
-              className="mt-1 w-full rounded border p-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             />
           </div>
 
@@ -216,7 +216,7 @@ function SecretCard({
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="rounded border px-3 py-2 text-sm"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Batal
             </button>

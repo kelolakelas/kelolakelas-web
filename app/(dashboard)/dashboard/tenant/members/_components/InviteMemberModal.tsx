@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Plus, X } from 'lucide-react';
+import { ModalDialog } from '@/components/ModalDialog';
 import type { ActionResponse } from '../_actions/actions';
 import type { Role } from '../_schemas/schema';
 import { InviteMemberForm } from './InviteMemberForm';
@@ -12,6 +13,7 @@ interface InviteMemberModalProps {
 
 export function InviteMemberModal({ roles }: InviteMemberModalProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const titleId = useId();
 
   // The modal closes on a fully delivered invitation only. When the backend
   // stored the invitation but the email failed (emailSent === false, KEL-36),
@@ -34,11 +36,11 @@ export function InviteMemberModal({ roles }: InviteMemberModalProps) {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto">
+        <ModalDialog labelledBy={titleId} onClose={() => setIsOpen(false)} className="p-4">
           <div className="w-full max-w-lg space-y-4 rounded-2xl border border-[#dfe3d7] bg-white p-6 text-[#17231f] shadow-2xl dark:border-[#24342d] dark:bg-[#16221e] dark:text-[#f2f5f1]">
             <div className="flex items-start justify-between gap-3 border-b border-[#eef0e9] pb-3 dark:border-[#24342d]">
               <div>
-                <h2 className="text-lg font-bold text-[#17231f] dark:text-[#f2f5f1]">
+                <h2 id={titleId} className="text-lg font-bold text-[#17231f] dark:text-[#f2f5f1]">
                   Undang Anggota Baru
                 </h2>
                 <p className="mt-0.5 text-xs text-[#4c5b47] dark:text-[#b4c4bc]">
@@ -47,6 +49,7 @@ export function InviteMemberModal({ roles }: InviteMemberModalProps) {
               </div>
               <button
                 type="button"
+                autoFocus
                 onClick={() => setIsOpen(false)}
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#4c5b47] hover:bg-[#f4f6ef] dark:text-[#b4c4bc] dark:hover:bg-[#1c2b25]"
                 aria-label="Tutup modal undangan"
@@ -60,7 +63,7 @@ export function InviteMemberModal({ roles }: InviteMemberModalProps) {
               onSuccess={handleInviteSuccess}
             />
           </div>
-        </div>
+        </ModalDialog>
       )}
     </>
   );

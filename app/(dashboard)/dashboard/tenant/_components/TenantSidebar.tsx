@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { BrandLogo } from '@/components/BrandLogo';
 import { usePendingScheduleRequestCount } from '@/components/PendingScheduleRequestProvider';
 import { NavigationBadge } from '@/components/chat/NavigationBadge';
 import { useChatUnreadCount } from '@/components/chat/ChatUnreadProvider';
@@ -28,12 +29,7 @@ export function TenantSidebar({
     <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-64 md:flex-col border-r border-[#dfe3d7] bg-white dark:border-[#24342d] dark:bg-[#141f1b] z-30">
       {/* Brand Header */}
       <div className="flex h-16 shrink-0 items-center gap-3 px-5 border-b border-[#eef0e9] dark:border-[#24342d]">
-        <div
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#d9f25b] text-[#17231f] font-black text-base"
-        >
-          K
-        </div>
+        <BrandLogo className="h-9 w-9 dark:rounded-xl dark:bg-[#f8f7f3]/95 dark:p-0.5" />
         <div className="flex flex-col min-w-0">
           <span className="text-base font-bold tracking-[-0.03em] text-[#17231f] dark:text-[#f2f5f1] truncate">
             KelolaKelas

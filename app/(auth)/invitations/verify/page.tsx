@@ -9,6 +9,7 @@ import {
   lookupInvitationTenantName,
   verifyInvitation,
 } from '@/lib/invitation';
+import { AuthShell } from '../../_components/AuthShell';
 import { ExistingInvitationForm } from './_components/ExistingInvitationForm';
 import { InvitationRegisterForm } from './_components/InvitationRegisterForm';
 
@@ -77,12 +78,12 @@ export default async function InvitationVerifyPage({ searchParams }: InvitationP
 
   if (verification.state !== 'valid') {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
+      <AuthShell maxWidth="xl">
         <InvitationNotice
           title={invitationStatusTitle(verification.state)}
           message={invitationStatusMessage(verification.state)}
         />
-      </main>
+      </AuthShell>
     );
   }
 
@@ -99,8 +100,8 @@ export default async function InvitationVerifyPage({ searchParams }: InvitationP
     : null;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <div className="w-full max-w-xl space-y-4">
+    <AuthShell maxWidth="xl">
+      <div className="w-full space-y-4">
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:p-8">
           <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
             {tenantName ? `You are invited to join ${tenantName}` : 'You are invited to join a tenant'}
@@ -145,6 +146,6 @@ export default async function InvitationVerifyPage({ searchParams }: InvitationP
           ? <ExistingInvitationForm token={token} signedIn={!!session} />
           : <InvitationRegisterForm token={token} email={invitation.email} expiresLabel={expiresLabel} />}
       </div>
-    </main>
+    </AuthShell>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
+import { ModalDialog } from '@/components/ModalDialog';
 import { ScheduleForm } from './ScheduleForm';
 import type { ClassEntity } from '../_lib/schema';
 
@@ -21,6 +22,7 @@ interface AddScheduleModalProps {
  */
 export function AddScheduleModal({ classRecord }: AddScheduleModalProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const titleId = useId();
   const handleClose = useCallback(() => setIsOpen(false), []);
 
   return (
@@ -43,11 +45,11 @@ export function AddScheduleModal({ classRecord }: AddScheduleModalProps) {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6 backdrop-blur-xs overflow-y-auto">
+        <ModalDialog labelledBy={titleId} onClose={handleClose} className="p-3 sm:p-6">
           <div className="my-auto w-full max-w-2xl space-y-5 rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl sm:p-6 dark:border-gray-800 dark:bg-gray-900">
             <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-3 dark:border-gray-800">
               <div>
-                <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                <h2 id={titleId} className="text-lg font-bold text-gray-900 dark:text-gray-100">
                   Add Schedules
                 </h2>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -57,6 +59,7 @@ export function AddScheduleModal({ classRecord }: AddScheduleModalProps) {
               </div>
               <button
                 type="button"
+                autoFocus
                 onClick={handleClose}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                 aria-label="Close modal"
@@ -71,7 +74,7 @@ export function AddScheduleModal({ classRecord }: AddScheduleModalProps) {
               onBack={handleClose}
             />
           </div>
-        </div>
+        </ModalDialog>
       )}
     </>
   );

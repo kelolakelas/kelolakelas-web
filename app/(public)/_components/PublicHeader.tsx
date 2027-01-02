@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BrandLogo } from '@/components/BrandLogo';
 import { LogoutButton } from '@/app/(auth)/logout/_components/LogoutButton';
 
 export type PublicHeaderSession = { isParent: boolean } | null;
@@ -19,12 +20,7 @@ export function PublicHeader({
         href="/"
         className="flex min-h-11 shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f]"
       >
-        <span
-          aria-hidden="true"
-          className="flex size-8 items-center justify-center rounded-xl bg-[#d9f25b] text-sm font-black text-[#17231f] sm:size-9"
-        >
-          K
-        </span>
+        <BrandLogo className="size-8 sm:size-9" />
         <span className="text-base font-bold tracking-[-0.03em] text-[#17231f] sm:text-lg">
           KelolaKelas
         </span>

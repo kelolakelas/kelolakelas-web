@@ -53,7 +53,7 @@ export function StudentForm({ student, onCancel, onSuccess, autoFocus = false }:
           <p className="text-sm font-bold uppercase tracking-[.14em] text-[#617c35]">{editing ? 'Edit profil' : 'Profil baru'}</p>
           <h2 className="mt-1 text-2xl font-black">{editing ? 'Perbarui data student' : 'Tambahkan student'}</h2>
         </div>
-        <button type="button" onClick={onCancel} className="text-sm font-bold text-[#617c35] hover:underline">
+        <button type="button" onClick={onCancel} className="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 text-sm font-bold text-[#617c35] transition-colors hover:bg-[#f3f6ef] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#486022]">
           Tutup
         </button>
       </div>
@@ -69,22 +69,22 @@ export function StudentForm({ student, onCancel, onSuccess, autoFocus = false }:
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="first_name" className="text-sm font-bold">Nama depan <span aria-hidden="true">*</span></label>
-          <input id="first_name" name="first_name" required maxLength={255} autoFocus={autoFocus} defaultValue={student?.first_name || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] px-3" />
+          <input id="first_name" name="first_name" required maxLength={255} autoFocus={autoFocus} defaultValue={student?.first_name || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-[#17231f]" />
           <FieldError errors={state.errors} name="first_name" />
         </div>
         <div>
           <label htmlFor="last_name" className="text-sm font-bold">Nama belakang</label>
-          <input id="last_name" name="last_name" maxLength={255} defaultValue={studentLastName(student)} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] px-3" />
+          <input id="last_name" name="last_name" maxLength={255} defaultValue={studentLastName(student)} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-[#17231f]" />
           <FieldError errors={state.errors} name="last_name" />
         </div>
         <div>
           <label htmlFor="nickname" className="text-sm font-bold">Nama panggilan</label>
-          <input id="nickname" name="nickname" maxLength={100} defaultValue={student?.nickname || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] px-3" />
+          <input id="nickname" name="nickname" maxLength={100} defaultValue={student?.nickname || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-[#17231f]" />
           <FieldError errors={state.errors} name="nickname" />
         </div>
         <div>
           <label htmlFor="gender" className="text-sm font-bold">Jenis kelamin</label>
-          <select id="gender" name="gender" defaultValue={student?.gender || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3">
+          <select id="gender" name="gender" defaultValue={student?.gender || ''} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-[#17231f]">
             <option value="">Pilih jika ingin mengisi</option>
             <option value="female">Perempuan</option>
             <option value="male">Laki-laki</option>
@@ -93,7 +93,7 @@ export function StudentForm({ student, onCancel, onSuccess, autoFocus = false }:
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="date_of_birth" className="text-sm font-bold">Tanggal lahir <span aria-hidden="true">*</span></label>
-          <DateInput label="Tanggal lahir" id="date_of_birth" name="date_of_birth" required max={studentToday} defaultValue={dateInputValue(student?.date_of_birth)} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] px-3 sm:max-w-xs" />
+          <DateInput label="Tanggal lahir" id="date_of_birth" name="date_of_birth" colorScheme="light" required max={studentToday} defaultValue={dateInputValue(student?.date_of_birth)} className="mt-1 min-h-11 w-full rounded-xl border border-[#c8d0c5] bg-white px-3 text-[#17231f] sm:max-w-xs" />
           <FieldError errors={state.errors} name="date_of_birth" />
         </div>
       </div>

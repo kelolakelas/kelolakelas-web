@@ -3,17 +3,19 @@ import { LogoutButton } from '@/app/(auth)/logout/_components/LogoutButton';
 import { readChatUnreadScope } from '@/lib/chat-unread-scope';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/BrandLogo';
 import { ParentNavLinks } from './_components/ParentNav';
 
 /**
  * Shared parent dashboard shell (KEL-141): semantic `<header>` with solid
- * light surface (safe under dark mode), lime brand mark, mobile top-right
+ * light surface (safe under dark mode), KelolaKelas logo, mobile top-right
  * logout control, and the four-area nav.
  */
 export default async function ParentLayout({ children }: { children: ReactNode }) {
   const scope = await readChatUnreadScope();
   return (
     <ChatUnreadProvider scope={scope}>
+      <div className="[color-scheme:light]">
       <header className="border-b border-[#dfe3d7] bg-white text-[#17231f]">
         <div className="mx-auto max-w-6xl px-5 py-4 sm:px-8">
           <div className="flex items-center justify-between gap-3">
@@ -21,12 +23,7 @@ export default async function ParentLayout({ children }: { children: ReactNode }
               href="/kelas"
               className="flex min-h-11 shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f]"
             >
-              <span
-                aria-hidden="true"
-                className="flex size-8 items-center justify-center rounded-xl bg-[#d9f25b] text-sm font-black text-[#17231f] sm:size-9"
-              >
-                K
-              </span>
+              <BrandLogo className="size-8 sm:size-9" />
               <span className="text-base font-black tracking-[-0.03em] text-[#17231f] sm:text-lg">
                 KelolaKelas{' '}
                 <span className="text-xs font-bold uppercase tracking-wider text-[#486022]">
@@ -47,6 +44,7 @@ export default async function ParentLayout({ children }: { children: ReactNode }
         </div>
       </header>
       {children}
+      </div>
     </ChatUnreadProvider>
   );
 }
