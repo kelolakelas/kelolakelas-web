@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const metadata: Metadata = {
   title: 'Halaman Tidak Ditemukan - KelolaKelas',
@@ -13,8 +14,11 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8f7f3] px-5 py-16 text-[#17231f] sm:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#f8f7f3] px-5 py-16 text-[#17231f] [color-scheme:light] sm:px-8">
       <section className="w-full max-w-2xl rounded-[2rem] border border-[#dfe3d7] bg-white p-8 text-center shadow-sm sm:p-12">
+        <div className="mb-4 flex justify-center">
+          <BrandLogo size={56} className="size-14" />
+        </div>
         <p className="text-sm font-bold uppercase tracking-[.16em] text-[#486022]">404 · KelolaKelas</p>
         <h1 className="mt-3 text-4xl font-black tracking-[-.04em] sm:text-5xl">Halaman tidak ditemukan.</h1>
         <p className="mx-auto mt-4 max-w-md text-[#52615b]">Alamat yang Anda buka tidak tersedia atau sudah dipindahkan. Periksa kembali tautannya, atau lanjutkan dari katalog kelas.</p>

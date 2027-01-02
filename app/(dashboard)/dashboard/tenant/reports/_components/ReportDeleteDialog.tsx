@@ -83,7 +83,7 @@ export function ReportDeleteDialog({
         ref={dialogRef}
         id={dialogId}
         aria-labelledby={titleId}
-        className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-0 shadow-2xl backdrop:bg-black/50"
+        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
       >
         <div className="p-4 sm:p-6">
           <h2 id={titleId} className="text-lg font-bold text-gray-900 dark:text-gray-100">

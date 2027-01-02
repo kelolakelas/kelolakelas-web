@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { readPlatformWithdrawalHistory, readPlatformWithdrawals } from '@/lib/platform-withdrawals';
+import { PlatformHeader } from '../_components/PlatformHeader';
 import { DecisionForm } from './DecisionForm';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +19,8 @@ export default async function PlatformWithdrawalsPage({ searchParams }: { search
   const result = await readPlatformWithdrawals(page);
   if (result.status === 401) redirect('/platform/login');
   const history = await readPlatformWithdrawalHistory(historyPage);
-  return <main className="mx-auto max-w-3xl space-y-6 p-6">
+  return <main className="mx-auto max-w-3xl space-y-6 p-6 [color-scheme:light]">
+    <PlatformHeader />
     <Link href="/platform" className="underline">Platform admin</Link>
     <h1 className="text-2xl font-semibold">Pending tenant withdrawals</h1>
     <p>Record a manual transfer only after verifying its destination and amount. This page does not initiate a transfer.</p>

@@ -43,7 +43,7 @@ export default async function ClassDetail({ params, searchParams }: { params: Pr
 
   if (result.error === 'not_found') {
     return (
-      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f]">
+      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
         <PublicHeader session={headerSession} />
         <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
           <section className="rounded-[2rem] border border-[#dfe3d7] bg-white p-8 text-center shadow-sm sm:p-12">
@@ -63,7 +63,7 @@ export default async function ClassDetail({ params, searchParams }: { params: Pr
 
   if (result.error || !result.data) {
     return (
-      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f]">
+      <div className="min-h-screen bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
         <PublicHeader session={headerSession} />
         <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
           <section role="alert" className="rounded-[2rem] border border-[#f2c6c3] bg-white p-8 text-center shadow-sm sm:p-12">

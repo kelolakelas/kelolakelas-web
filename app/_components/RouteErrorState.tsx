@@ -9,6 +9,8 @@
  * reference code and lets support correlate a report with server-side logs.
  */
 
+import { BrandLogo } from '@/components/BrandLogo';
+
 export type RouteErrorVariant = 'public' | 'dashboard';
 
 type RouteErrorStateProps = {
@@ -29,7 +31,7 @@ export function referenceCode(digest: string | undefined): string | null {
 
 const styles = {
   public: {
-    wrapper: 'min-h-screen bg-[#f8f7f3] px-5 py-10 text-[#17231f] sm:px-8 lg:px-10',
+    wrapper: 'min-h-screen bg-[#f8f7f3] px-5 py-10 text-[#17231f] [color-scheme:light] sm:px-8 lg:px-10',
     card: 'mx-auto max-w-5xl rounded-3xl border border-[#f2c6c3] bg-white p-8',
     eyebrow: 'text-sm font-bold uppercase tracking-[.14em] text-[#b42318]',
     title: 'mt-2 text-3xl font-black',
@@ -66,5 +68,15 @@ export function RouteErrorState({ title, description, digest, onRetry, variant =
       </div>
     </section>
   );
-  return variant === 'public' ? <main className={s.wrapper}>{card}</main> : card;
+  return variant === 'public' ? (
+    <main className={s.wrapper}>
+      {/* A plain anchor, not next/link: after an error a full navigation is the safest recovery. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/" className="mx-auto mb-6 flex max-w-5xl items-center gap-2 text-lg font-bold tracking-[-0.03em] text-[#17231f]">
+        <BrandLogo className="size-9" />
+        <span>KelolaKelas</span>
+      </a>
+      {card}
+    </main>
+  ) : card;
 }

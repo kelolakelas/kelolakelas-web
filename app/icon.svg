@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 6 320 320" fill="none">
+  <defs>
+    <clipPath id="mouth-clip">
+      <path d="M 149 221 C 166 225, 186 225, 203 221 C 209 220, 211 224, 209 231 C 204 246, 191 255, 176 255 C 161 255, 148 246, 143 231 C 141 224, 143 220, 149 221 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Unified Mascot Body & Cheering Arms -->
+  <path
+    d="M 130 118
+       L 222 118
+       C 249 118, 268 137, 268 164
+       L 268 206
+       C 275 201, 281 195, 283 188
+       C 285 181, 293 181, 295 189
+       C 299 182, 310 182, 314 191
+       C 318 202, 309 216, 294 227
+       C 285 234, 276 238, 268 241
+       L 268 247
+       C 268 274, 249 293, 222 293
+       L 130 293
+       C 103 293, 84 274, 84 247
+       L 84 241
+       C 76 238, 67 234, 58 227
+       C 43 216, 34 202, 38 191
+       C 42 182, 53 182, 57 189
+       C 59 181, 67 181, 69 188
+       C 71 195, 77 201, 84 206
+       L 84 164
+       C 84 137, 103 118, 130 118 Z"
+    fill="#d9f25b"
+    stroke="#17231f"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="119" cy="216" rx="15" ry="9.5" fill="#f2bd94" />
+  <ellipse cx="233" cy="216" rx="15" ry="9.5" fill="#f2bd94" />
+
+  <!-- Left Winking Eye -->
+  <path
+    d="M 128 182 C 138 183, 147 187, 154 194 C 145 192, 134 193, 125 198"
+    stroke="#17231f"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right Happy Arch Eye -->
+  <path
+    d="M 200 197 C 200 175, 227 175, 227 197"
+    stroke="#17231f"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Happy Open Mouth & Tongue -->
+  <g clip-path="url(#mouth-clip)">
+    <rect x="136" y="214" width="80" height="48" fill="#17231f" />
+    <ellipse cx="176" cy="250" rx="22" ry="13.5" fill="#ee7674" />
+  </g>
+  <path
+    d="M 149 221 C 166 225, 186 225, 203 221 C 209 220, 211 224, 209 231 C 204 246, 191 255, 176 255 C 161 255, 148 246, 143 231 C 141 224, 143 220, 149 221 Z"
+    stroke="#17231f"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Graduation Cap Base (Crown) -->
+  <path
+    d="M 162 86
+       L 154 114
+       C 179 144, 229 161, 270 146
+       L 277 112 Z"
+    fill="#31423c"
+    stroke="#17231f"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Graduation Cap Mortarboard Top -->
+  <path
+    d="M 131 55
+       L 228 41
+       C 233 40, 238 41, 242 44
+       L 320 99
+       C 325 102, 324 108, 318 109
+       L 222 122
+       C 217 123, 212 122, 208 119
+       L 130 64
+       C 125 61, 126 56, 131 55 Z"
+    fill="#31423c"
+    stroke="#17231f"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Tassel Cord (Outer Outline + Inner Gold) -->
+  <path
+    d="M 227 76 L 293 105 C 299 108, 301 112, 301 119 L 301 131"
+    stroke="#17231f"
+    stroke-width="13"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 227 76 L 293 105 C 299 108, 301 112, 301 119 L 301 131"
+    stroke="#f3d18b"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Tassel Top Button -->
+  <ellipse
+    cx="227"
+    cy="76"
+    rx="10.5"
+    ry="6"
+    transform="rotate(18 227 76)"
+    fill="#f3d18b"
+    stroke="#17231f"
+    stroke-width="5"
+  />
+
+  <!-- Tassel Skirt -->
+  <path
+    d="M 296 141 L 307 140 L 317 160 C 313 166, 303 169, 296 167 Z"
+    fill="#f3d18b"
+    stroke="#17231f"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Tassel Knot Bead -->
+  <circle
+    cx="301"
+    cy="136"
+    r="8.5"
+    fill="#f3d18b"
+    stroke="#17231f"
+    stroke-width="5.5"
+  />
+</svg>

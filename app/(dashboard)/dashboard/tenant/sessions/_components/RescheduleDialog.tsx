@@ -98,7 +98,7 @@ export function RescheduleDialog({
         ref={dialogRef}
         id={dialogId}
         aria-labelledby={titleId}
-        className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-0 shadow-2xl backdrop:bg-black/50 dark:border-gray-700 dark:bg-gray-900"
+        className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
       >
         <div className="flex items-start justify-between gap-4 border-b border-gray-100 p-4 sm:p-6 dark:border-gray-800">
           <div>

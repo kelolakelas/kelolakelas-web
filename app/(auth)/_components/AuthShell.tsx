@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 
 type AuthShellProps = {
   children: ReactNode;
@@ -9,18 +10,13 @@ type AuthShellProps = {
 
 export function AuthShell({ children, maxWidth = 'md', showCatalogLink = true }: AuthShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f7f3] text-[#17231f]">
+    <div className="flex min-h-screen flex-col bg-[#f8f7f3] text-[#17231f] [color-scheme:light]">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
         <Link
           href="/"
           className="flex min-h-11 shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17231f]"
         >
-          <span
-            aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-xl bg-[#d9f25b] text-sm font-black text-[#17231f]"
-          >
-            K
-          </span>
+          <BrandLogo className="size-9" />
           <span className="text-lg font-bold tracking-[-0.03em]">KelolaKelas</span>
         </Link>
         {showCatalogLink && (

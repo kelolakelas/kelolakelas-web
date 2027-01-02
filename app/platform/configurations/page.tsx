@@ -7,6 +7,7 @@ import {
   readPlatformSecrets,
   type ConfigurationItem,
 } from '@/lib/platform-configurations';
+import { PlatformHeader } from '../_components/PlatformHeader';
 import { ConfigurationEditor } from './ConfigurationEditor';
 import { SecretRotationPanel } from './SecretRotationPanel';
 
@@ -37,7 +38,8 @@ export default async function PlatformConfigurationsPage({
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 p-6">
+    <main className="mx-auto max-w-5xl space-y-8 p-6 [color-scheme:light]">
+      <PlatformHeader />
       <div className="space-y-2">
         <Link href="/platform" className="text-sm underline">
           Platform admin
